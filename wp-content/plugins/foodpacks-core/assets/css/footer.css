@@ -1,0 +1,443 @@
+/* Site footer (Elementor Pro Theme Builder template "Food Packs Footer"): "Stay Updated" band + dark footer. */
+:root {
+	--fp-footer-bg: #1d1e25;
+	--fp-footer-line: #373737;
+	--fp-footer-text: #dcdcdc;
+	--fp-footer-muted: #b3b3b8;
+	--fp-band-bg: #ebebeb;
+}
+
+.fp-footer {
+	font-family: var(--fp-font, "Roboto", system-ui, sans-serif);
+}
+/* The Home page is white above the footer: the gap that holds the torn band must be white too (other pages keep their own page colour) */
+.home .fp-footer,
+.fp-about .fp-footer,
+.fp-contact .fp-footer {
+	background: #fff;
+}
+.fp-footer .e-con.e-child,
+.fp-footer.e-con {
+	padding: 0;
+	gap: 0;
+}
+.fp-footer .elementor-widget {
+	margin: 0;
+}
+.fp-footer .fp-band__inner,
+.fp-footer .fp-footer__main {
+	width: 100%;
+	max-width: 1140px;
+	margin-inline: auto;
+	box-sizing: border-box;
+}
+
+/* ---------- "Stay Updated" band ---------- */
+.fp-footer .fp-band {
+	position: relative;
+	margin-top: 130px;
+	padding: 56px 20px 92px;
+	background: var(--fp-band-bg);
+}
+.fp-footer .fp-band::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: -199px;
+	height: 200px;
+	background: url("../img/torn-band.svg") center bottom / 100% 100% no-repeat;
+	pointer-events: none;
+}
+.fp-footer .fp-band__inner {
+	display: grid;
+	grid-template-columns: 376px 448px 1fr;
+	column-gap: 20px;
+	align-items: center;
+}
+.fp-band__title .elementor-heading-title {
+	margin-bottom: 26px;
+	font-size: 32px;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+	color: #0a0a0a;
+}
+.fp-band__text,
+.fp-band__text p {
+	margin: 0;
+	max-width: 340px;
+	font-size: 14.5px;
+	line-height: 1.7;
+	color: #444;
+}
+
+/* Newsletter form: field + black button on one row */
+.fp-subscribe .elementor-form-fields-wrapper {
+	display: flex;
+	flex-wrap: nowrap;
+	margin: 0;
+}
+.fp-subscribe .elementor-field-group {
+	margin: 0;
+	padding: 0;
+}
+.fp-subscribe .elementor-field-type-email {
+	flex: 1 1 auto;
+}
+.fp-subscribe .elementor-field-type-submit {
+	flex: 0 0 140px;
+	width: 140px;
+}
+.fp-subscribe .elementor-field-textual {
+	width: 100%;
+	height: 52px;
+	padding: 0 14px;
+	border: 1px solid #111;
+	border-radius: 0;
+	background: #fff;
+	font-size: 15px;
+	color: #111;
+	box-shadow: none;
+}
+.fp-subscribe .elementor-button {
+	width: 100%;
+	height: 52px;
+	padding: 0;
+	border: 1px solid #000;
+	border-radius: 0;
+	background: #000;
+	font-size: 20px;
+	font-weight: 700;
+	color: #fff;
+}
+.fp-subscribe .elementor-button:hover {
+	background: #222;
+	color: #fff;
+}
+.fp-subscribe .elementor-message {
+	margin-top: 8px;
+	font-size: 13px;
+}
+
+.fp-footer .fp-band__join {
+	flex-direction: row;
+	align-items: center;
+	gap: 18px;
+}
+.fp-band__join-title .elementor-heading-title {
+	max-width: 100px;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.2;
+	color: #0a0a0a;
+}
+
+/* Social icons: ringed (band) and plain (footer) */
+.fp-social .elementor-social-icons-wrapper {
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 10px;
+}
+.fp-social .elementor-grid-item {
+	margin: 0;
+}
+.fp-social--ring .elementor-social-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border: 1px solid #111;
+	border-radius: 50%;
+	background: none;
+	color: #111;
+	font-size: 17px;
+}
+.fp-social--plain .elementor-social-icons-wrapper {
+	gap: 38px;
+}
+.fp-social--plain .elementor-social-icon {
+	width: 24px;
+	height: 24px;
+	background: none;
+	color: #fff;
+	font-size: 18px;
+}
+.fp-social .elementor-social-icon:hover {
+	opacity: 0.7;
+}
+
+/* ---------- Dark footer ---------- */
+.fp-footer .fp-footer__dark {
+	padding: 80px 20px 36px;
+	background: var(--fp-footer-bg);
+	color: var(--fp-footer-text);
+}
+.fp-footer .fp-footer__main {
+	display: grid;
+	grid-template-columns: 329px 246px 289px 1fr;
+	align-items: stretch;
+}
+.fp-footer__care-title .elementor-heading-title {
+	margin-bottom: 30px;
+	font-size: 36px;
+	font-weight: 300;
+	color: #fff;
+}
+.fp-footer__logo {
+	margin-bottom: 38px;
+}
+.fp-footer__logo img {
+	display: block;
+	width: 264px;
+	height: auto;
+}
+.fp-footer__label,
+.fp-footer__label p {
+	margin: 0;
+	font-size: 15px;
+	color: #fff;
+}
+.fp-footer__big .elementor-heading-title {
+	margin-bottom: 22px;
+	font-size: 26px;
+	font-weight: 500;
+	color: #fff;
+}
+.fp-footer__rule {
+	display: none; /* the small line above the social icons was removed from the design */
+	width: 24px;
+	margin: 6px 0 26px;
+	border: 0;
+	border-top: 1px solid #d9d9d9;
+}
+.fp-footer .fp-footer__care .fp-social {
+	margin-left: 0;
+	margin-top: 28px;
+}
+/* Footer social icons: flush left with the text above (hotline, e-mail) */
+.fp-footer .fp-social--plain .elementor-widget-container,
+.fp-footer .fp-social--plain .elementor-social-icons-wrapper {
+	justify-content: flex-start;
+	text-align: left;
+}
+.fp-footer .fp-social--plain .elementor-social-icons-wrapper {
+	gap: 30px;
+}
+.fp-footer .fp-social--plain .elementor-grid-item {
+	justify-content: flex-start;
+}
+.fp-footer .fp-social--plain .elementor-social-icon {
+	justify-content: flex-start;
+	width: auto;
+	min-width: 0;
+	padding: 0;
+}
+
+.fp-footer__office-title .elementor-heading-title {
+	margin-bottom: 22px;
+	font-size: 24px;
+	font-weight: 300;
+	color: #e5e5e5;
+}
+.fp-footer__address,
+.fp-footer__address p {
+	margin: 0;
+	font-size: 14.5px;
+	line-height: 27.8px;
+	color: var(--fp-footer-text);
+}
+.fp-footer__address {
+	margin-bottom: 40px;
+}
+
+.fp-footer .fp-footer__cats {
+	padding-left: 47px;
+	border-left: 1px solid var(--fp-footer-line);
+}
+.fp-footer .fp-footer__service {
+	padding-left: 0;
+}
+.fp-footer__col-title .elementor-heading-title {
+	margin-bottom: 22px;
+	font-size: 20px;
+	font-weight: 500;
+	color: #aeaeae;
+}
+.fp-footer__col-title--second {
+	margin-top: 42px;
+}
+.fp-footer__list .elementor-icon-list-items {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.fp-footer__list .elementor-icon-list-icon {
+	display: none;
+}
+.fp-footer__list .elementor-icon-list-text {
+	padding: 0;
+	font-size: 14.5px;
+	color: var(--fp-footer-muted);
+}
+.fp-footer__list a:hover .elementor-icon-list-text {
+	color: #fff;
+}
+
+.fp-footer__copy,
+.fp-footer__copy p {
+	margin: 6px 0 0;
+	text-align: center;
+	font-size: 14px;
+	color: var(--fp-footer-muted);
+}
+.fp-footer .fp-footer__copy {
+	width: 100%;
+	max-width: 1140px;
+	margin-inline: auto;
+	margin-top: 34px;
+}
+.fp-footer .fp-footer__copy p {
+	text-align: center;
+}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 1024px) {
+	.fp-footer .fp-band {
+		margin-top: 90px;
+		padding: 40px 20px 64px;
+	}
+	.fp-footer .fp-band__inner {
+		grid-template-columns: 1fr;
+		row-gap: 28px;
+	}
+	.fp-band__title .elementor-heading-title {
+		margin-bottom: 14px;
+	}
+	.fp-footer .fp-footer__dark {
+		padding: 56px 20px 28px;
+	}
+	.fp-footer .fp-footer__main {
+		grid-template-columns: 1fr 1fr;
+		gap: 44px 28px;
+	}
+	.fp-footer .fp-footer__cats {
+		padding-left: 0;
+		border-left: 0;
+	}
+	.fp-footer__care-title .elementor-heading-title {
+		font-size: 30px;
+	}
+}
+@media (max-width: 640px) {
+	.fp-footer .fp-footer__main {
+		grid-template-columns: 1fr;
+	}
+	.fp-footer .fp-band__join {
+		flex-wrap: wrap;
+	}
+}
+
+/* ---------- Specificity fixes (Elementor's own rules are as specific as the plain ones above) ---------- */
+.fp-footer .fp-subscribe form {
+	width: 100%;
+}
+.fp-footer .fp-subscribe .elementor-field-textual {
+	min-width: 0;
+}
+.fp-footer .fp-subscribe .elementor-field-type-submit .elementor-button {
+	height: 52px;
+	border: 1px solid #000;
+	border-radius: 0;
+	background-color: #000;
+	font-size: 20px;
+	font-weight: 700;
+	text-transform: none;
+	letter-spacing: 0;
+	color: #fff;
+}
+.fp-footer .fp-subscribe .elementor-field-type-submit .elementor-button:hover {
+	background-color: #222;
+}
+.fp-footer .fp-social--ring .elementor-social-icon,
+.fp-footer .fp-social--ring .elementor-social-icon i,
+.fp-footer .fp-social--ring .elementor-social-icon svg {
+	color: #111;
+	fill: #111;
+	background-color: transparent;
+}
+.fp-footer .fp-social--plain .elementor-social-icon,
+.fp-footer .fp-social--plain .elementor-social-icon i,
+.fp-footer .fp-social--plain .elementor-social-icon svg {
+	color: #fff;
+	fill: #fff;
+	background-color: transparent;
+}
+.fp-footer .e-con.fp-footer__cats {
+	padding-left: 47px;
+	border-left: 1px solid var(--fp-footer-line);
+}
+.fp-footer .e-con.fp-footer__service {
+	padding-left: 0;
+}
+.fp-footer .fp-footer__logo {
+	margin-bottom: 38px;
+}
+.fp-footer .fp-footer__address {
+	margin-bottom: 58px;
+}
+.fp-footer .fp-footer__address:last-child {
+	margin-bottom: 0;
+}
+.fp-footer .fp-footer__col-title--second {
+	margin-top: 44px;
+}
+@media (max-width: 1024px) {
+	.fp-footer .e-con.fp-footer__cats {
+		padding-left: 0;
+		border-left: 0;
+	}
+}
+
+/* Gaps and spacing that Elementor's `gap:0` reset above would otherwise cancel */
+.fp-footer .e-con.fp-band__inner {
+	column-gap: 20px;
+}
+.fp-footer .e-con.fp-band__join {
+	gap: 18px;
+}
+.fp-footer .fp-footer__address + .fp-footer__office-title {
+	margin-top: 58px;
+}
+.fp-footer .fp-footer__logo + .fp-footer__label {
+	margin-top: 38px;
+}
+@media (max-width: 1024px) {
+	.fp-footer .e-con.fp-band__inner {
+		row-gap: 28px;
+	}
+	.fp-footer .e-con.fp-footer__main {
+		gap: 44px 28px;
+	}
+}
+
+/* Keep the copyright clear of the floating scroll-to-top button on small screens */
+@media (max-width: 640px) {
+	.fp-footer .fp-footer__dark {
+		padding-bottom: 88px;
+	}
+}
+
+/* Phone: the torn band is scaled down so it no longer climbs over the content above the footer */
+@media (max-width: 640px) {
+	.fp-footer .fp-band {
+		margin-top: 60px;
+	}
+	.fp-footer .fp-band::before {
+		top: -99px;
+		height: 100px;
+	}
+}

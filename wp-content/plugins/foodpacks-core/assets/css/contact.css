@@ -1,0 +1,608 @@
+/* Contact us page (Elementor page built by dev/build-contact.php). Values are the client's own theme CSS (keminexports.mydemoview.com).
+   Loaded after home.css (shared .fp-sec / .fp-inner base). Decor images: assets/img/contact/. */
+body.fp-contact .wd-page-title {
+	display: none;
+}
+body.fp-contact .wd-content-layout.container {
+	max-width: none;
+	padding: 0;
+}
+body.fp-contact,
+body.fp-contact .wd-page-wrapper,
+body.fp-contact .site-content,
+body.fp-contact .wd-page-content {
+	background: #fff;
+}
+body.fp-contact {
+	overflow-x: hidden;
+}
+.fp-sec.fp-sec--cbanner,
+.fp-sec.fp-sec--cbody,
+.fp-sec.fp-sec--cform,
+.fp-sec.fp-sec--cbranches {
+	--fp-c-text: #4a4e43;
+}
+@keyframes fp-decor-float {
+	0%, 100% { transform: translateY(0) rotate(0); }
+	50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+/* ---------- Banner ---------- */
+.fp-sec.fp-sec--cbanner {
+	position: relative;
+	min-height: 400px;
+	padding: 0;
+	justify-content: center;
+	align-items: center;
+	background-color: #2b5a45;
+	background-size: cover;
+	background-position: center;
+	color: #fff;
+	text-align: center;
+	overflow: visible;
+}
+.fp-cbanner__title .elementor-heading-title {
+	margin: 0;
+	font-size: 67px;
+	font-weight: 600;
+	line-height: 65px;
+	color: #fff;
+	text-shadow: 0 4px 44px rgba(0, 0, 0, 0.26);
+}
+.fp-sec .fp-cscroll {
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	z-index: 2;
+	width: 100%;
+	margin: 0;
+	line-height: 0;
+	pointer-events: none;
+}
+.fp-cscroll img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* ---------- Let's have a chat ---------- */
+.fp-sec.fp-sec--cbody {
+	position: relative;
+	z-index: 1;
+	padding: 0 0 70px;
+	background: #fff url("../img/contact/contactbg.jpg") repeat-x center top;
+	overflow-x: clip;
+}
+.fp-sec .e-con.fp-crich {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 35px 16px 0;
+	align-items: center;
+	text-align: center;
+}
+.fp-sec .e-con.fp-crich::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: -194px;
+	width: 390px;
+	height: 375px;
+	background: url("../img/contact/c-cup2.png") no-repeat center / contain;
+	animation: fp-decor-float 3s ease-in-out infinite;
+	pointer-events: none;
+}
+.fp-sec .e-con.fp-crich::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: -100px;
+	width: 388px;
+	height: 485px;
+	background: url("../img/contact/c-folk.png") no-repeat center / contain;
+	animation: fp-decor-float 3s ease-in-out 1.5s infinite;
+	pointer-events: none;
+}
+.fp-crich__title .elementor-heading-title {
+	margin: 0;
+	font-size: 52px;
+	font-weight: 600;
+	line-height: 73px;
+	color: #1a6032;
+}
+.fp-crich__text,
+.fp-crich__text p {
+	width: 512px;
+	max-width: 100%;
+	margin: 0 auto;
+	font-size: 18px;
+	line-height: 30px;
+	text-align: center;
+	color: #1f1b1b;
+}
+.fp-crich__text {
+	margin-bottom: 60px;
+}
+.fp-sec .e-con.fp-cbar,
+.fp-sec .e-con.fp-caddr {
+	position: relative;
+	width: 65%;
+	max-width: none;
+	margin: 0 auto;
+	flex-direction: row;
+	align-items: flex-start;
+	gap: 0;
+}
+.fp-sec .e-con.fp-cbar {
+	align-items: center;
+}
+.fp-sec .e-con.fp-citem {
+	flex: 1 1 0;
+	align-items: center;
+	text-align: center;
+}
+.fp-citem__icon {
+	margin-bottom: 30px;
+}
+.fp-citem__icon img {
+	display: inline-block;
+	width: auto;
+	height: auto;
+}
+.fp-sec .e-con.fp-csocial {
+	flex-direction: row;
+	justify-content: center;
+	gap: 16px;
+	margin-bottom: 30px;
+}
+.fp-sec .fp-csocial__ic .elementor-icon {
+	display: block;
+	height: 26px;
+	font-size: 24px;
+	line-height: 26px;
+	color: #4a4e43;
+}
+.fp-sec .fp-csocial__ic .elementor-icon svg {
+	width: auto;
+	height: 24px;
+	fill: currentColor;
+}
+.fp-sec .fp-csocial__ic .elementor-icon:hover {
+	color: #1a6032;
+}
+.fp-clabel .elementor-heading-title {
+	margin: 0;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 30px;
+	color: var(--fp-c-text, #4a4e43);
+}
+.fp-cvalue .elementor-heading-title {
+	margin: 0;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 30px;
+	color: var(--fp-c-text, #4a4e43);
+}
+.fp-sec .e-con.fp-cimage {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin: 25px auto 0;
+	align-items: center;
+}
+.fp-sec .e-con.fp-cimage::before {
+	content: "";
+	position: absolute;
+	top: 141px;
+	left: -325px;
+	width: 446px;
+	height: 460px;
+	background: url("../img/contact/c-cup3.png") no-repeat center / contain;
+	animation: fp-decor-float 3s ease-in-out 1.5s infinite;
+	pointer-events: none;
+}
+.fp-cimage__img img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto;
+}
+.fp-sec .e-con.fp-caddr {
+	margin-top: 10px;
+	align-items: flex-start;
+}
+.fp-sec .e-con.fp-caddr__main {
+	flex: 0 0 34%;
+	align-items: flex-start;
+}
+.fp-caddr__main .fp-cvalue .elementor-heading-title {
+	font-size: 24px;
+	line-height: 32px;
+}
+.fp-sec .e-con.fp-caddr__phones {
+	flex: 1 1 0;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 30px 20px;
+}
+.fp-sec .e-con.fp-cphone {
+	align-items: flex-start;
+}
+.fp-cphone .fp-cvalue .elementor-heading-title {
+	color: #6c7066;
+}
+
+/* ---------- Inquiry form ---------- */
+.fp-sec.fp-sec--cform {
+	position: relative;
+	z-index: 2;
+	padding: 152px 16px 100px;
+	background-color: #1b4332;
+	background-image: url("../img/contact/cformbg.jpg");
+	background-size: cover;
+	background-position: center;
+}
+.fp-sec .e-con.fp-cform__wrap {
+	width: 100%;
+	max-width: 1340px;
+	margin: 0 auto;
+	flex-direction: row;
+	align-items: flex-start;
+	justify-content: center;
+	gap: 0;
+}
+.fp-sec .e-con.fp-cform__card {
+	position: relative;
+	z-index: 2;
+	flex: 0 0 680px;
+	width: 680px;
+	max-width: 100%;
+	padding: 60px 95px 60px 50px;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+}
+.fp-cform__title .elementor-heading-title {
+	margin: 0 0 20px;
+	font-size: 39px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: #194e3c;
+}
+.fp-cform__sub,
+.fp-cform__sub p {
+	margin: 0 0 20px;
+	font-size: 16px;
+	line-height: 26px;
+	color: #454545;
+}
+.fp-sec .fp-cform__photo {
+	position: relative;
+	z-index: 9;
+	flex: 0 1 640px;
+	margin: -138px 0 0 13px; /* beats ".fp-sec .elementor-widget {margin:0}" */
+	overflow: hidden;
+}
+.fp-cform__photo img {
+	display: block;
+	width: 640px;
+	max-width: 100%;
+	height: 695px;
+	object-fit: cover;
+	box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+.fp-cform .elementor-field-group {
+	margin-bottom: 14px;
+}
+.fp-cform .elementor-field-label {
+	margin-bottom: 4px;
+	font-size: 16px;
+	font-weight: 500;
+	line-height: 31px;
+	color: #57533b;
+}
+.fp-cform .elementor-field-textual,
+.fp-cform select {
+	height: 44px;
+	padding: 0.6rem 0.85rem;
+	border: 1px solid #565656;
+	border-radius: 0;
+	background-color: #fff;
+	font-size: 0.95rem;
+	color: #1f1b1b;
+}
+.fp-cform textarea.elementor-field-textual {
+	min-height: 100px;
+}
+.fp-cform .elementor-select-wrapper select {
+	height: 44px;
+}
+.fp-cform .elementor-field-type-submit {
+	justify-content: flex-start;
+}
+.fp-cform .elementor-field-type-submit .elementor-button {
+	width: auto;
+	margin-top: 8px;
+	text-transform: none;
+	letter-spacing: 0;
+	padding: 6px 26px;
+	border: 0;
+	border-radius: 0;
+	background: #8fc740;
+	font-size: 21px;
+	font-weight: 600;
+	line-height: 30px;
+	color: #fff;
+	transition: background-color 0.5s ease-in-out;
+}
+.fp-cform .elementor-field-type-submit .elementor-button:hover {
+	background: #7cb342;
+	color: #fff;
+}
+
+/* ---------- Our Branches ---------- */
+.fp-sec.fp-sec--cbranches {
+	position: relative;
+	z-index: 1;
+	padding: 70px 0 166px;
+	border-top: 4px solid #1b4332;
+	background: #fff;
+	overflow-x: clip;
+}
+.fp-sec .e-con.fp-cbr {
+	position: relative;
+	width: 100%;
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0 16px;
+	align-items: stretch;
+}
+.fp-cbr__title .elementor-heading-title {
+	margin: 0 0 55px;
+	font-size: 41px;
+	font-weight: 500;
+	line-height: 30px;
+	text-align: center;
+	color: var(--fp-c-text, #4a4e43);
+}
+.fp-bmap {
+	position: relative;
+	height: 500px;
+}
+.fp-bmap::after {
+	content: "";
+	position: absolute;
+	top: 426px;
+	left: -358px;
+	width: 446px;
+	height: 460px;
+	background: url("../img/contact/c-cup3.png") no-repeat center / contain;
+	animation: fp-decor-float 3s ease-in-out 1.5s infinite;
+	pointer-events: none;
+}
+.fp-bmap iframe {
+	display: block;
+	width: 100%;
+	height: 500px;
+	border: 0;
+}
+.fp-bmap .branch-cards {
+	position: absolute;
+	left: 50%;
+	bottom: -120px;
+	z-index: 3;
+	display: flex;
+	width: 100%;
+	max-width: 1020px;
+	transform: translateX(-50%);
+	box-shadow: 0 20px 21px rgba(0, 0, 0, 0.07);
+}
+.fp-bmap .branch-cards .branch-card {
+	display: block;
+	flex: 1 1 0;
+	min-width: 0;
+	min-height: 0;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-transform: none;
+	white-space: normal;
+	padding: 40px 37px;
+	border: 0;
+	border-radius: 0;
+	background: #fff;
+	text-align: left;
+	color: #333;
+	cursor: pointer;
+	transition: background-color 0.25s ease, color 0.25s ease;
+}
+.fp-bmap .branch-card h3 {
+	text-transform: none;
+	margin: 0 0 20px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 30px;
+	color: var(--fp-c-text, #4a4e43);
+}
+.fp-bmap .branch-card p {
+	margin: 0;
+	font-size: 15px;
+	line-height: 24px;
+	opacity: 0.9;
+	color: var(--fp-c-text, #4a4e43);
+}
+.fp-bmap .branch-card .branch-gap {
+	height: 12px;
+}
+.fp-bmap .branch-card:not(.active):hover {
+	background: #f2f2f2;
+}
+.fp-bmap .branch-card.active {
+	background: #1b4332;
+}
+.fp-bmap .branch-card.active h3,
+.fp-bmap .branch-card.active p {
+	color: #fff;
+}
+
+/* ---------- Laptop / tablet / phone ---------- */
+@media (max-width: 1366px) {
+	.fp-sec .fp-cscroll {
+		bottom: -1px;
+	}
+}
+@media (max-width: 1200px) {
+	.fp-sec .e-con.fp-cbar,
+	.fp-sec .e-con.fp-caddr {
+		width: 75%;
+	}
+	.fp-sec .e-con.fp-crich::before {
+		top: 0;
+		left: -88px;
+		width: 227px;
+		height: 286px;
+	}
+	.fp-sec .e-con.fp-crich::after {
+		top: 0;
+		right: -14px;
+		width: 299px;
+		height: 410px;
+	}
+	.fp-sec .e-con.fp-cimage::before {
+		display: none;
+	}
+	.fp-bmap::after {
+		width: 257px;
+		height: 234px;
+		top: 526px;
+		left: -139px;
+	}
+	.fp-sec .e-con.fp-cform__wrap {
+		padding-left: 0;
+	}
+}
+@media (max-width: 992px) {
+	.fp-sec .e-con.fp-crich::after {
+		width: 203px;
+		height: 325px;
+	}
+	.fp-sec .e-con.fp-cbar,
+	.fp-sec .e-con.fp-caddr {
+		width: 100%;
+		padding: 0 20px;
+		box-sizing: border-box;
+	}
+	.fp-sec .e-con.fp-cform__wrap {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.fp-sec .e-con.fp-cform__card {
+		flex: 0 0 auto;
+		width: 100%;
+		padding: 50px;
+	}
+	.fp-sec .fp-cform__photo {
+		flex: 0 0 auto;
+		margin: 25px 0 0;
+	}
+	.fp-cform__photo img {
+		width: 100%;
+		height: 400px;
+	}
+	.fp-sec.fp-sec--cform {
+		padding: 40px 16px 30px;
+	}
+}
+@media (max-width: 767px) {
+	.fp-sec.fp-sec--cbanner {
+		min-height: 224px;
+	}
+	.fp-cbanner__title .elementor-heading-title {
+		font-size: 50px;
+	}
+	.fp-crich__title .elementor-heading-title {
+		font-size: 35px;
+		line-height: 1.3;
+	}
+	.fp-sec .e-con.fp-crich::before {
+		top: 119px;
+		left: -84px;
+		width: 177px;
+		height: 211px;
+	}
+	.fp-sec .e-con.fp-crich::after {
+		top: 162px;
+		right: -45px;
+		width: 165px;
+		height: 221px;
+	}
+	.fp-sec .e-con.fp-cbar,
+	.fp-sec .e-con.fp-caddr {
+		flex-direction: column;
+		gap: 15px;
+	}
+	.fp-sec .e-con.fp-caddr__main {
+		flex: 0 0 auto;
+		align-items: center;
+		text-align: center;
+	}
+	.fp-sec .e-con.fp-caddr__phones {
+		grid-template-columns: 1fr;
+		width: 100%;
+		text-align: center;
+	}
+	.fp-sec .e-con.fp-cphone {
+		align-items: center;
+	}
+	.fp-citem__icon {
+		margin-bottom: 10px;
+	}
+	.fp-cform__title .elementor-heading-title {
+		font-size: 30px;
+	}
+	.fp-sec .e-con.fp-cform__card {
+		padding: 40px 25px;
+	}
+	.fp-cform .elementor-field-type-submit .elementor-button {
+		width: 100%;
+	}
+	.fp-sec.fp-sec--cbranches {
+		padding: 35px 0 40px;
+	}
+	.fp-cbr__title .elementor-heading-title {
+		margin-bottom: 24px;
+		font-size: 32px;
+	}
+	.fp-bmap {
+		height: auto;
+	}
+	.fp-bmap::after {
+		display: none;
+	}
+	.fp-bmap iframe {
+		height: 320px;
+	}
+	.fp-bmap .branch-cards {
+		position: relative;
+		left: auto;
+		bottom: auto;
+		flex-direction: column;
+		transform: none;
+		max-width: 100%;
+	}
+	.fp-bmap .branch-cards .branch-card {
+		flex: 0 0 auto; /* in a column, "flex: 1 1 0" collapses the cards' height */
+		padding: 28px 24px;
+	}
+}
+
+/* Phone: the paper texture stretches over the whole section (the client's page does the same) */
+@media (max-width: 767px) {
+	.fp-sec.fp-sec--cbody {
+		background-size: cover;
+		background-repeat: no-repeat;
+	}
+}

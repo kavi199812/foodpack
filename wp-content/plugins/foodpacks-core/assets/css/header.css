@@ -1,0 +1,357 @@
+/* Site header (Elementor Pro Theme Builder template "Food Packs Header"). Structure lives in the template, looks live here. */
+:root {
+	--fp-header-brown: #5b4339;
+	--fp-header-brown-hover: #b98074;
+	--fp-header-line: #3f4947;
+	--fp-mega-bg: #eeeeee;
+	--fp-mega-green: #0d6a2e;
+	--fp-page-bg: #f8f8f8;
+}
+
+.fp-header {
+	position: relative;
+	z-index: 50;
+	background: #fff;
+	border-top: 3px solid var(--fp-header-line);
+	padding-bottom: 1px; /* the torn edge hangs below the white box */
+	font-family: var(--fp-font, "Roboto", system-ui, sans-serif);
+}
+/* Torn-paper edge: the white header's lower edge is ragged and the page (e.g. the brown hero) shows through the tears */
+.fp-header::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: calc(100% - 1px);
+	height: 26px;
+	background: url("../img/torn-edge.svg?v=2") center top / 100% 100% no-repeat;
+	pointer-events: none;
+}
+.fp-header__bar {
+	width: 100%;
+	max-width: 1140px;
+	margin-inline: auto;
+	padding: 0 20px 14px;
+	box-sizing: border-box;
+}
+.fp-header .fp-header__bar > .fp-logo {
+	flex: 0 0 132px;
+	width: 132px;
+}
+.fp-header .fp-logo img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+/* Menu */
+.fp-header .fp-header__bar > .fp-menu {
+	flex: 1 1 auto;
+	width: auto;
+}
+.fp-header .fp-menu .e-n-menu-title,
+.fp-header .fp-menu .e-n-menu-title-text {
+	font-family: var(--fp-font, "Roboto", sans-serif);
+	font-size: 14px;
+	font-weight: 500;
+	color: var(--fp-header-brown);
+}
+.fp-header .fp-menu .e-n-menu-title:hover,
+.fp-header .fp-menu .e-n-menu-title:hover .e-n-menu-title-text,
+.fp-header .fp-menu .e-n-menu-item .e-n-menu-title[aria-expanded="true"],
+.fp-header .fp-menu .e-n-menu-item .e-n-menu-title[aria-expanded="true"] .e-n-menu-title-text {
+	color: var(--fp-header-brown-hover);
+}
+.fp-header .fp-menu .e-n-menu-heading {
+	gap: 4px;
+}
+
+/* Search pill */
+.fp-header .fp-header__bar > .fp-search {
+	flex: 0 0 297px;
+	width: 297px;
+}
+.fp-header .fp-search .elementor-search-form__container {
+	min-height: 36px;
+	border: 1px solid #dcdcdc;
+	border-radius: 30px;
+	background: #fff;
+}
+.fp-header .fp-search input.elementor-search-form__input {
+	padding: 0 14px;
+	font-size: 13px;
+	color: #333;
+}
+
+/* Icons */
+.fp-header .fp-header__bar > .fp-header__icons {
+	flex: 0 0 auto;
+	width: auto;
+}
+.fp-header .fp-icon {
+	display: inline-flex;
+	color: var(--fp-header-brown);
+}
+.fp-header .fp-icon:hover {
+	color: var(--fp-header-brown-hover);
+}
+
+/* Mega menu: Browse By Material */
+.fp-mega {
+	background: var(--fp-mega-bg);
+	padding: 30px max(20px, calc((100vw - 1140px) / 2)) 28px;
+}
+.fp-mega__main {
+	flex: 1 1 auto;
+}
+.fp-mega__title .elementor-heading-title {
+	font-size: 20px;
+	font-weight: 500;
+	color: #2b2b2b;
+}
+.fp-mega__cols {
+	align-items: flex-start;
+}
+.fp-mega__col {
+	flex: 1 1 0;
+}
+.fp-mega__col-title .elementor-heading-title {
+	font-size: 18px;
+	font-weight: 400;
+	letter-spacing: 0.01em;
+	color: var(--fp-mega-green);
+}
+.fp-mega__list .elementor-icon-list-items {
+	display: flex;
+	flex-direction: column;
+	gap: 9px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.fp-mega__list .elementor-icon-list-icon {
+	display: none;
+}
+.fp-mega__list .elementor-icon-list-text {
+	padding: 0;
+	font-size: 14px;
+	color: #1f1b1b;
+}
+.fp-mega__list a:hover .elementor-icon-list-text {
+	color: var(--fp-mega-green);
+}
+.fp-mega__promo {
+	flex: 0 0 265px;
+	min-height: 277px;
+	padding: 28px 28px 22px;
+	background: linear-gradient(160deg, #8a9a86 0%, #6d7f6a 55%, #55664f 100%);
+	box-sizing: border-box;
+}
+.fp-mega__promo-title .elementor-heading-title {
+	font-size: 40px;
+	font-weight: 700;
+	line-height: 1.05;
+	color: #fff;
+}
+.fp-mega__promo-text,
+.fp-mega__promo-text p {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.5;
+	color: #fff;
+}
+.fp-mega__promo-btn .elementor-button {
+	padding: 10px 18px;
+	border-radius: 0;
+	background: var(--fp-mega-green);
+	font-size: 12px;
+	font-weight: 500;
+	color: #fff;
+}
+
+
+/* Menu spacing as designed: ~38px between words, no wrapping */
+.fp-header .fp-menu .e-n-menu-heading {
+	flex-wrap: nowrap;
+	gap: 0;
+}
+.fp-header .fp-menu .e-n-menu-title {
+	padding: 8px 18px;
+	white-space: nowrap;
+}
+.fp-header .fp-menu .e-n-menu-item:first-child .e-n-menu-title {
+	padding-left: 0;
+}
+.fp-header .fp-menu .e-n-menu-item:last-child .e-n-menu-title {
+	padding-right: 0;
+}
+.fp-header .fp-menu .e-n-menu-title:hover .e-n-menu-dropdown-icon,
+.fp-header .fp-menu .e-n-menu-dropdown-icon {
+	color: inherit;
+}
+
+/* Icons */
+.fp-header .fp-header__bar > .fp-header__icons {
+	gap: 16px;
+}
+
+.fp-header .fp-header__bar {
+	gap: 36px;
+}
+.fp-header .fp-header__bar > .fp-menu {
+	min-width: max-content;
+}
+
+/* Mega menu layout: columns share the space, promo keeps its width (specific selectors beat Elementor's width:100%) */
+.fp-mega > .fp-mega__main {
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+}
+.fp-mega > .fp-mega__promo {
+	flex: 0 0 265px;
+	width: 265px;
+	min-width: 265px;
+	align-self: stretch;
+}
+.fp-mega .fp-mega__cols {
+	width: 100%;
+}
+.fp-mega .fp-mega__cols > .fp-mega__col {
+	flex: 1 1 0;
+	width: auto;
+	min-width: 0;
+}
+.fp-mega__col-title .elementor-heading-title {
+	white-space: nowrap;
+}
+.fp-mega__promo-btn {
+	align-self: flex-end;
+}
+/* Columns 189px apart as designed; the last one takes what is left */
+.fp-mega .fp-mega__cols > .fp-mega__col {
+	flex: 0 0 189px;
+}
+.fp-mega .fp-mega__cols > .fp-mega__col:last-child {
+	flex: 1 1 0;
+}
+
+
+/* Tablet / phone: logo left; account, cart and the menu button on the right; search on its own row */
+@media (max-width: 1024px) {
+	.fp-header .fp-header__bar {
+		flex-wrap: wrap;
+		gap: 12px 16px;
+		padding: 12px 16px 0;
+	}
+	.fp-header .fp-header__bar > .fp-logo {
+		order: 1;
+		flex: 0 0 112px;
+		width: 112px;
+		margin-right: auto;
+	}
+	.fp-header .fp-header__bar > .fp-header__icons {
+		order: 2;
+	}
+	.fp-header .fp-header__bar > .fp-menu {
+		order: 3;
+		flex: 0 0 auto;
+		width: auto;
+		min-width: 0;
+	}
+	.fp-header .fp-header__bar > .fp-search {
+		order: 4;
+		flex: 1 1 100%;
+		width: 100%;
+	}
+}
+
+/* Woodmart AJAX search ([fp_search]) styled as the designed pill: empty field, magnifier on the right */
+.fp-header .fp-search .wd-search-form,
+.fp-header .fp-search form.searchform {
+	width: 100%;
+	margin: 0;
+}
+.fp-header .fp-search form.searchform input[type="text"] {
+	height: 36px;
+	padding: 0 44px 0 16px;
+	border: 1px solid #dcdcdc;
+	border-radius: 30px;
+	background: #fff;
+	font-size: 13px;
+	color: #333;
+	box-shadow: none;
+}
+.fp-header .fp-search form.searchform input[type="text"]::placeholder {
+	color: transparent;
+}
+.fp-header .fp-search form.searchform input[type="text"]:focus {
+	border-color: var(--fp-header-brown);
+}
+.fp-header .fp-search form.searchform .searchsubmit {
+	right: 4px;
+	color: #111;
+}
+
+/* ---------- Phone / tablet: the menu opens as a stacked panel under the header ---------- */
+@media (max-width: 1024px) {
+	.fp-header .fp-menu .e-n-menu-toggle {
+		background: none;
+		border: 0;
+		color: #111;
+	}
+	.fp-header .fp-menu .e-n-menu-wrapper {
+		z-index: 200;
+		background: #fff;
+		box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+	}
+	.fp-header .fp-menu .e-n-menu-heading {
+		flex-direction: column;
+		align-items: stretch;
+		flex-wrap: nowrap;
+		padding: 6px 0 10px;
+	}
+	.fp-header .fp-menu .e-n-menu-item .e-n-menu-title,
+	.fp-header .fp-menu .e-n-menu-item:first-child .e-n-menu-title,
+	.fp-header .fp-menu .e-n-menu-item:last-child .e-n-menu-title {
+		padding: 13px 20px;
+		border-bottom: 1px solid #f0f0f0;
+		font-size: 15px;
+	}
+	/* "Browse By Material" inside the panel: stacked, two columns of links */
+	.fp-mega {
+		flex-direction: column;
+		padding: 18px 20px 22px;
+		gap: 20px;
+	}
+	.fp-mega > .fp-mega__main,
+	.fp-mega > .fp-mega__promo {
+		flex: 0 0 auto;
+		width: 100%;
+		min-width: 0;
+	}
+	.fp-mega .fp-mega__cols {
+		flex-wrap: wrap;
+		gap: 22px 0;
+	}
+	.fp-mega .fp-mega__cols > .fp-mega__col,
+	.fp-mega .fp-mega__cols > .fp-mega__col:last-child {
+		flex: 0 0 50%;
+	}
+	.fp-mega > .fp-mega__promo {
+		min-height: 200px;
+	}
+}
+
+/* Cart count bubble: a round dot for 1-2 digits that stretches into a pill for 100, 1,000 or 10,000+ items */
+.fp-header .wd-header-cart .wd-cart-number {
+	box-sizing: border-box;
+	width: auto;
+	min-width: 15px;
+	height: 15px;
+	padding: 0 4px;
+	border-radius: 8px;
+	font-size: 9px;
+	line-height: 15px;
+	white-space: nowrap;
+}

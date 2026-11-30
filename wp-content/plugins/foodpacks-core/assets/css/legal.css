@@ -1,0 +1,344 @@
+/* Return & exchange policy, Privacy Policy, Terms and conditions, FAQ (dev/build-legal.php).
+   Values measured on the client's demo pages (keminexports.mydemoview.com/content/3, 7, 8, 9). Loaded after home.css. */
+body.fp-legal,
+body.fp-legal .wd-page-wrapper,
+body.fp-legal .site-content,
+body.fp-legal .wd-page-content {
+	background: #f8f8f8;
+}
+body.fp-legal .wd-page-title {
+	display: none;
+}
+body.fp-legal .wd-content-layout.container {
+	max-width: none;
+	padding: 0;
+}
+body.fp-legal {
+	overflow-x: hidden;
+}
+.fp-sec.fp-sec--lhead,
+.fp-sec.fp-sec--lbody {
+	background: transparent;
+}
+
+/* ---------- Title block ---------- */
+.fp-sec.fp-sec--lhead {
+	padding: 15px 0 0;
+}
+.fp-sec .e-con.fp-lhead__inner {
+	width: calc(100% - 92px);
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 15px;
+	align-items: center;
+	text-align: center;
+	box-sizing: border-box;
+}
+.fp-lhead__crumb .elementor-heading-title {
+	margin: 0 0 15px;
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 15px;
+	text-align: center;
+	color: #605e5e;
+}
+.fp-lhead__title .elementor-heading-title {
+	margin: 0 0 40px;
+	font-size: 40px;
+	font-weight: 500;
+	line-height: 40px;
+	text-align: center;
+	color: #32411d;
+}
+
+/* ---------- Content ---------- */
+.fp-sec.fp-sec--lbody {
+	padding: 0 0 60px;
+}
+.fp-sec .e-con.fp-lrow {
+	width: calc(100% - 92px);
+	max-width: 1400px;
+	margin: 0 auto;
+	flex-direction: row;
+	align-items: center;
+	gap: 0;
+	box-sizing: border-box;
+}
+.fp-sec .e-con.fp-lrow--terms {
+	align-items: flex-start;
+}
+.fp-sec .e-con.fp-lcol {
+	flex: 1 1 0;
+	gap: 0;
+	padding: 15px;
+}
+.fp-sec .e-con.fp-lcol--wide {
+	width: 920px; /* the original's centred 890px text column plus padding */
+	max-width: calc(100% - 40px);
+	margin: 0 auto;
+	flex: 0 0 auto;
+	padding: 15px;
+	box-sizing: border-box;
+}
+.fp-sec .e-con.fp-lrow:not(.fp-lrow--terms) > .fp-lphoto {
+	flex: 0 0 504px;
+	width: 504px;
+}
+.fp-lphoto img {
+	display: block;
+	width: 383px;
+	max-width: 100%;
+	height: auto;
+	margin-left: 60px;
+}
+.fp-sec .e-con.fp-lrow:not(.fp-lrow--terms) > .fp-lcol {
+	padding: 0;
+}
+.fp-lh2 .elementor-heading-title {
+	margin: 0 0 14px;
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 24px;
+	color: #266d3e;
+}
+.fp-lh3 .elementor-heading-title {
+	margin: 0 0 10px;
+	font-size: 18px;
+	font-weight: 600;
+	line-height: 18px;
+	color: #2c583b;
+}
+.fp-lbody,
+.fp-lbody p {
+	font-size: 15px;
+	font-weight: 400;
+	line-height: 25px;
+	color: #2c2b2b;
+}
+.fp-lbody p {
+	margin: 0 0 11px;
+}
+.fp-lbody {
+	margin-bottom: 14px;
+}
+.fp-lbody ul,
+.fp-lbody ol {
+	margin: 0 0 11px;
+	padding-left: 28px;
+}
+.fp-lbody li {
+	margin: 0;
+	font-size: 15px;
+	line-height: 25px;
+}
+.fp-lbody a {
+	color: #777;
+}
+.fp-lbody a:hover {
+	color: #266d3e;
+}
+/* Privacy / Terms: headings are 30px with room above, like the original */
+.fp-lcol--wide .fp-lh2 .elementor-heading-title,
+.fp-lrow--terms .fp-lh2 .elementor-heading-title {
+	margin: 28px 0 12px;
+	font-size: 30px;
+	line-height: 30px;
+}
+.fp-lcol--wide .fp-lh2:first-child .elementor-heading-title,
+.fp-lrow--terms .fp-lcol > .fp-lh2:first-child .elementor-heading-title {
+	margin-top: 0;
+}
+
+.fp-lrow--terms .fp-lcol > .fp-lbody:first-child {
+	padding-bottom: 14px;
+	border-bottom: 1px solid #e2e2e2;
+}
+
+/* ---------- Terms: table of contents ---------- */
+.fp-sec .e-con.fp-ltoc {
+	flex: 0 0 33.33%;
+	max-width: 33.33%;
+	padding: 15px;
+}
+.fp-sec .e-con.fp-ltoc__card {
+	padding: 45px 45px 35px;
+	background: #fff;
+}
+.fp-ltoc__title .elementor-heading-title {
+	margin: 0 0 14px;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: 14px;
+	color: #266d3e;
+}
+.fp-ltoc__links,
+.fp-ltoc__links p {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 19.6px;
+}
+.fp-ltoc__links p {
+	margin-bottom: 12px;
+}
+.fp-ltoc__links a {
+	color: #777;
+}
+.fp-ltoc__links a:hover {
+	color: #266d3e;
+}
+
+/* ---------- FAQ accordion ---------- */
+.fp-sec .e-con.fp-lfaq {
+	width: 860px;
+	max-width: calc(100% - 40px);
+	margin: 0 auto;
+	padding: 0;
+}
+.fp-faq .elementor-accordion .elementor-accordion-item {
+	margin-bottom: 20px;
+	padding: 14px 0;
+	border: 1px solid rgba(60, 97, 72, 0.54);
+	background: #fff;
+}
+.fp-faq .elementor-accordion .elementor-accordion-item + .elementor-accordion-item {
+	border-top: 1px solid rgba(60, 97, 72, 0.54);
+}
+.fp-faq .elementor-accordion .elementor-tab-title {
+	padding: 15px 20px;
+	border: 0;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 22px;
+	color: #3c6148;
+}
+.fp-faq .elementor-accordion .elementor-tab-title a {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 22px;
+	color: #3c6148;
+}
+.fp-faq .elementor-accordion .elementor-accordion-icon {
+	color: #3c6148;
+	font-size: 18px;
+}
+.fp-faq .elementor-accordion .elementor-accordion-icon svg {
+	fill: #3c6148;
+}
+.fp-faq .elementor-accordion .elementor-tab-content {
+	padding: 15px 20px;
+	border: 0;
+	font-size: 15px;
+	line-height: 25px;
+	color: #2c2b2b;
+}
+.fp-faq .elementor-accordion .elementor-tab-content p {
+	margin: 0 0 11px;
+}
+
+/* ---------- Tablet / phone ---------- */
+@media (max-width: 1024px) {
+	.fp-sec .e-con.fp-lrow {
+		flex-direction: column;
+		align-items: stretch;
+	}
+	.fp-sec .e-con.fp-lrow:not(.fp-lrow--terms) > .fp-lphoto {
+		flex: 0 0 auto;
+		width: 100%;
+	}
+	.fp-lphoto img {
+		margin: 0 auto 20px;
+	}
+	.fp-sec .e-con.fp-ltoc {
+		flex: 0 0 auto;
+		max-width: 100%;
+	}
+}
+@media (max-width: 767px) {
+	.fp-lhead__title .elementor-heading-title {
+		margin-bottom: 25px;
+		font-size: 30px;
+		line-height: 36px;
+	}
+	.fp-lh2 .elementor-heading-title {
+		font-size: 21px;
+		line-height: 26px;
+	}
+	.fp-lcol--wide .fp-lh2 .elementor-heading-title,
+	.fp-lrow--terms .fp-lh2 .elementor-heading-title {
+		font-size: 24px;
+		line-height: 28px;
+	}
+	.fp-faq .elementor-accordion .elementor-tab-title,
+	.fp-faq .elementor-accordion .elementor-tab-title a {
+		font-size: 18px;
+		line-height: 24px;
+	}
+}
+
+/* ---------- Phone: use the full width (the client's page keeps 15px side padding) ---------- */
+@media (max-width: 767px) {
+	.fp-sec .e-con.fp-lhead__inner,
+	.fp-sec .e-con.fp-lrow {
+		width: calc(100% - 30px);
+		padding-left: 0;
+		padding-right: 0;
+	}
+	.fp-sec .e-con.fp-lcol,
+	.fp-sec .e-con.fp-ltoc {
+		padding: 15px 0;
+	}
+	.fp-sec .e-con.fp-lcol--wide {
+		width: calc(100% - 30px);
+		max-width: none;
+	}
+	.fp-sec .e-con.fp-lfaq {
+		width: calc(100% - 30px);
+		max-width: none;
+	}
+	.fp-lphoto img {
+		width: 100%;
+		margin: 0 auto 20px;
+	}
+	.fp-lrow:not(.fp-lrow--terms) .fp-lh2 .elementor-heading-title {
+		margin-top: 18px;
+	}
+	.fp-sec .e-con.fp-ltoc__card {
+		padding: 30px 28px;
+	}
+}
+
+/* ---------- Safety net: on tablets / phones every column stacks vertically, whatever the Elementor variables say.
+   (A real phone showed the headings and paragraphs of a column side by side, clipped at the right edge.) ---------- */
+@media (max-width: 1024px) {
+	.fp-sec .e-con.fp-lrow,
+	.fp-sec .e-con.fp-lcol,
+	.fp-sec .e-con.fp-lcol--wide,
+	.fp-sec .e-con.fp-ltoc,
+	.fp-sec .e-con.fp-ltoc__card,
+	.fp-sec .e-con.fp-lfaq,
+	.fp-sec .e-con.fp-lhead__inner {
+		display: flex !important;
+		flex-direction: column !important;
+		flex-wrap: nowrap !important;
+		min-width: 0;
+	}
+	.fp-sec .e-con.fp-lcol > .elementor-widget,
+	.fp-sec .e-con.fp-lcol--wide > .elementor-widget,
+	.fp-sec .e-con.fp-ltoc__card > .elementor-widget {
+		flex: 0 0 auto;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+	}
+}
+/* In a stacked (column) row a column must not use "flex: 1 1 0": together with Elementor's wrap on phones it can
+   make the column only as tall as its tallest child, so the other children wrap into a second column to the right. */
+@media (max-width: 1024px) {
+	.fp-sec .e-con.fp-lrow > .e-con,
+	.fp-sec .e-con.fp-lrow > .elementor-element {
+		flex: 0 0 auto;
+		height: auto;
+		min-height: 0;
+	}
+}

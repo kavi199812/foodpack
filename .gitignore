@@ -1,0 +1,33 @@
+# WordPress Environment & Credentials
+wp-config.php
+.env
+
+# Database Dumps (Sensitive: do not push to public GitHub)
+*.sql
+*.sql.gz
+
+# Backup Plugins & Archive Files (>100MB fails on GitHub)
+*.zip
+*.tar.gz
+!wp-content/themes/woodmart/inc/plugins/*.zip
+wp-content/wpvividbackups/
+wp-content/wpvivid_staging/
+wp-content/wpvivid_uploads/
+wp-content/backups/
+wp-content/upgrade/
+
+# Logs & Temporary Files
+*.log
+wp-content/debug.log
+scratch/
+*.tmp
+
+# Cache
+wp-content/cache/
+
+# OS and Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,116 @@
+/* Shop / category banner (inc/class-fp-shop-hero.php). Sizes from the client's demo category page. */
+.fp-cathero {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 445px;
+	padding: 60px 20px 90px;
+	background-color: #2b5a45;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center;
+	color: #fff;
+	text-align: center;
+	box-sizing: border-box;
+}
+.fp-cathero::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 64px;
+	background: url("../img/about-hero-edge.svg?v=2") center bottom / 100% 100% no-repeat; /* white paper, ragged on top */
+	pointer-events: none;
+}
+.fp-cathero__in {
+	position: relative;
+	z-index: 1;
+	max-width: 900px;
+}
+.fp-cathero__title {
+	margin: 0 0 20px;
+	font-size: 67px;
+	font-weight: 600;
+	line-height: 65px;
+	color: #fff;
+	text-shadow: 0 4px 44px rgba(0, 0, 0, 0.26);
+}
+.fp-cathero__desc,
+.fp-cathero__desc p {
+	margin: 0;
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 54px;
+	color: #fff;
+	text-align: center;
+}
+@media (max-width: 767px) {
+	.fp-cathero {
+		min-height: 330px;
+		padding: 40px 16px 70px;
+	}
+	.fp-cathero__title {
+		margin-bottom: 0;
+		font-size: 40px;
+	}
+	.fp-cathero__desc,
+	.fp-cathero__desc p {
+		font-size: 17px;
+		line-height: 30px;
+	}
+}
+
+/* The description is inside the banner now; the page below the banner is white in the design */
+body.fp-shophero .term-description,
+body.fp-shophero .woocommerce-products-header__title.page-title {
+	display: none;
+}
+body.fp-shophero,
+body.fp-shophero .wd-page-wrapper,
+body.fp-shophero .site-content,
+body.fp-shophero .wd-content-layout,
+body.fp-shophero .main-page-wrapper {
+	background: #fff;
+}
+
+/* ---------- Cart / checkout / order complete: Woodmart's step bar on the same photo ---------- */
+body.fp-cartbanner .wd-page-title {
+	position: relative;
+	display: flex;
+	align-items: center;
+	min-height: 300px;
+	padding: 40px 0 70px;
+	background: #2b5a45 url("../img/shop/hero-default.png") center / cover no-repeat;
+	box-sizing: border-box;
+}
+body.fp-cartbanner .wd-page-title .wd-page-title-bg {
+	display: none;
+}
+body.fp-cartbanner .wd-page-title .container {
+	position: relative;
+	z-index: 1;
+}
+body.fp-cartbanner .wd-page-title::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 64px;
+	background: url("../img/about-hero-edge.svg?v=2") center bottom / 100% 100% no-repeat;
+	pointer-events: none;
+}
+body.fp-cartbanner,
+body.fp-cartbanner .wd-page-wrapper,
+body.fp-cartbanner .site-content,
+body.fp-cartbanner .main-page-wrapper {
+	background: #fff;
+}
+@media (max-width: 767px) {
+	body.fp-cartbanner .wd-page-title {
+		min-height: 220px;
+		padding: 30px 0 60px;
+	}
+}
