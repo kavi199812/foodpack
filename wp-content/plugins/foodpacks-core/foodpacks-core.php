@@ -28,12 +28,14 @@ require_once FP_CORE_DIR . 'inc/class-fp-admin.php';
 require_once FP_CORE_DIR . 'inc/class-fp-header.php';
 require_once FP_CORE_DIR . 'inc/class-fp-footer.php';
 require_once FP_CORE_DIR . 'inc/class-fp-home.php';
+require_once FP_CORE_DIR . 'inc/class-fp-hero-slider.php';
 require_once FP_CORE_DIR . 'inc/class-fp-shop-hero.php';
 
 add_action(
 	'plugins_loaded',
 	static function () {
 		FP_Currency::init();
+		FP_Hero_Slider::init();
 		if ( class_exists( 'WooCommerce' ) ) {
 			FP_Product_Page::init();
 			FP_Logo::init();
