@@ -23,6 +23,153 @@ class FP_Header {
 		add_action( 'woodmart_before_wp_footer', array( __CLASS__, 'side_cart' ), 140 );
 		add_filter( 'woocommerce_cart_fragment_name', array( __CLASS__, 'fragment_version' ) );
 		add_filter( 'woocommerce_cart_hash_key', array( __CLASS__, 'fragment_version' ) );
+
+		// Ensure crisp brand logo and accurate home/live URLs across all pages, header, footer & login.
+		add_filter( 'elementor/frontend/the_content', array( __CLASS__, 'normalize_elementor_urls_and_logo' ), 20 );
+		add_filter( 'wp_get_attachment_image_src', array( __CLASS__, 'filter_logo_image_src' ), 10, 4 );
+		add_action( 'login_head', array( __CLASS__, 'login_logo_css' ) );
+		add_filter( 'login_headerurl', array( __CLASS__, 'login_logo_url' ) );
+	}
+
+	/**
+	 * Crisp plugin-hosted FoodPacks logo URL with cache-busting timestamp.
+	 *
+	 * @return string
+	 */
+	public static function site_logo_url() {
+		$rel  = 'assets/img/foodpacks-logo.png';
+		$file = FP_CORE_DIR . $rel;
+		if ( file_exists( $file ) ) {
+			return FP_CORE_URL . $rel . '?v=' . filemtime( $file );
+		}
+		return '';
+	}
+
+	/**
+	 * Rewrite stale localhost URLs and enforce the crisp logo + Home link in Elementor templates.
+	 *
+	 * @param string $content Rendered Elementor HTML.
+	 * @return string
+	 */
+	public static function normalize_elementor_urls_and_logo( $content ) {
+		if ( ! is_string( $content ) || '' === $content ) {
+			return $content;
+		}
+
+		$live_root  = untrailingslashit( home_url( '/' ) );
+		$live_slash = trailingslashit( $live_root );
+
+		// When deployed on a non-localhost domain (e.g. Hostinger), rewrite any legacy localhost URLs in Elementor data/HTML.
+		if ( false === stripos( $live_root, '//localhost/foodpacks' ) ) {
+			$escaped_live_slash = str_replace( '/', '\/', $live_slash );
+			$escaped_live_root  = str_replace( '/', '\/', $live_root );
+			$content            = str_replace(
+				array(
+					'https://localhost/foodpacks/',
+					'http://localhost/foodpacks/',
+					'https://localhost/foodpacks',
+					'http://localhost/foodpacks',
+					'https:\/\/localhost\/foodpacks\/',
+					'http:\/\/localhost\/foodpacks\/',
+					'https:\/\/localhost\/foodpacks',
+					'http:\/\/localhost\/foodpacks',
+				),
+				array(
+					$live_slash,
+					$live_slash,
+					$live_root,
+					$live_root,
+					$escaped_live_slash,
+					$escaped_live_slash,
+					$escaped_live_root,
+					$escaped_live_root,
+				),
+				$content
+			);
+		}
+
+		$logo_url = self::site_logo_url();
+		if ( $logo_url ) {
+			// Replace legacy logo file URLs anywhere in rendered Elementor markup.
+			$content = preg_replace(
+				'#https?://[^"\'\s>]+/wp-content/uploads/[^"\'\s>]*foodpacks-logo(?:-transparent)?\.png(?:\?[^"\'\s>]*)?#i',
+				esc_url( $logo_url ),
+				$content
+			);
+		}
+
+		// Force header and footer logo links to point cleanly to the website home page, and align intrinsic dimensions.
+		$home_href = esc_url( home_url( '/' ) );
+		$content   = preg_replace_callback(
+			'/(<div\b[^>]*class="[^"]*\b(?:fp-logo|fp-footer__logo)\b[^"]*"[^>]*>[\s\S]*?<a\b[^>]*href=")[^"]*("[\s\S]*?<img\b[^>]*)>/i',
+			static function ( $m ) use ( $home_href ) {
+				$img_part = str_replace( 'width="141" height="48"', 'width="640" height="251"', $m[2] );
+				return $m[1] . $home_href . $img_part . '>';
+			},
+			$content
+		);
+
+		return $content;
+	}
+
+	/**
+	 * Serve the updated crisp logo dimensions for attachment IDs 33, 51, or custom_logo.
+	 *
+	 * @param array|false  $image         Image data or false.
+	 * @param int          $attachment_id Attachment ID.
+	 * @param string|int[] $size          Requested size.
+	 * @param bool         $icon          Whether icon.
+	 * @return array|false
+	 */
+	public static function filter_logo_image_src( $image, $attachment_id, $size, $icon ) {
+		if ( $icon ) {
+			return $image;
+		}
+		$logo_ids = array_filter(
+			array(
+				33,
+				51,
+				(int) get_option( 'fp_logo_attachment_id' ),
+				(int) get_theme_mod( 'custom_logo' ),
+			)
+		);
+		if ( in_array( (int) $attachment_id, $logo_ids, true ) ) {
+			$url = self::site_logo_url();
+			if ( $url ) {
+				return array( $url, 640, 251, false );
+			}
+		}
+		return $image;
+	}
+
+	/**
+	 * Use FoodPacks logo on the WordPress login screen.
+	 */
+	public static function login_logo_css() {
+		$url = self::site_logo_url();
+		if ( ! $url ) {
+			return;
+		}
+		?>
+		<style>
+			.login h1 a {
+				background-image: url("<?php echo esc_url( $url ); ?>") !important;
+				background-size: contain !important;
+				background-position: center center !important;
+				width: 240px !important;
+				height: 94px !important;
+			}
+		</style>
+		<?php
+	}
+
+	/**
+	 * Link the login logo back to the website home page.
+	 *
+	 * @return string
+	 */
+	public static function login_logo_url() {
+		return home_url( '/' );
 	}
 
 	/**
