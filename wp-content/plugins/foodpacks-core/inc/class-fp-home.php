@@ -18,6 +18,28 @@ class FP_Home {
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ), 30 );
 		add_filter( 'body_class', array( __CLASS__, 'body_class' ) );
+		add_filter( 'elementor/frontend/container/should_render', array( __CLASS__, 'suppress_removed_sections' ), 10, 2 );
+	}
+
+	/**
+	 * Hide legacy Partner Brands and Browse by Category sections across Desktop, Tablet, and Mobile.
+	 *
+	 * @param bool   $should_render Current render state.
+	 * @param object $element       Elementor element instance.
+	 * @return bool
+	 */
+	public static function suppress_removed_sections( $should_render, $element ) {
+		if ( ! is_front_page() || ! is_object( $element ) || ! method_exists( $element, 'get_settings' ) ) {
+			return $should_render;
+		}
+		if ( class_exists( '\Elementor\Plugin' ) && \Elementor\Plugin::$instance->editor->is_edit_mode() ) {
+			return $should_render;
+		}
+		$classes = (string) $element->get_settings( 'css_classes' );
+		if ( false !== strpos( $classes, 'fp-sec--brands' ) || false !== strpos( $classes, 'fp-sec--browse' ) ) {
+			return false;
+		}
+		return $should_render;
 	}
 
 	/**

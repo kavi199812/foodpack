@@ -1,7 +1,7 @@
 /* Category Icon Bar Slider (below Hero Banner) */
 .fp-cs-wrap {
 	width: 100%;
-	padding: 16px 20px 6px;
+	padding: 18px 20px;
 	background: #ffffff;
 	box-sizing: border-box;
 }
@@ -182,7 +182,7 @@
 
 @media (max-width: 640px) {
 	.fp-cs-wrap {
-		padding: 12px 12px 4px;
+		padding: 12px 12px 14px;
 	}
 	.fp-cs {
 		--fp-cs-cols: 3.25 !important;
