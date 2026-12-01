@@ -1,0 +1,216 @@
+/* Category Icon Bar Slider (below Hero Banner) */
+.fp-cs-wrap {
+	width: 100%;
+	padding: 16px 20px 6px;
+	background: #ffffff;
+	box-sizing: border-box;
+}
+
+.fp-cs {
+	position: relative;
+	max-width: 1320px;
+	margin: 0 auto;
+	background: #faf3ec;
+	border: 1px solid #f0e6db;
+	border-radius: 10px;
+	box-shadow: 0 2px 10px rgba(70, 47, 24, 0.04);
+}
+
+.fp-cs__viewport {
+	overflow-x: auto;
+	overflow-y: hidden;
+	scroll-behavior: smooth;
+	scroll-snap-type: x proximity;
+	border-radius: 10px;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	cursor: grab;
+}
+.fp-cs__viewport.is-dragging {
+	cursor: grabbing;
+	scroll-behavior: auto;
+	scroll-snap-type: none;
+}
+.fp-cs__viewport::-webkit-scrollbar {
+	display: none;
+}
+
+.fp-cs__track {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: stretch;
+	margin: 0 !important;
+	padding: 0 !important;
+	list-style: none !important;
+}
+
+.fp-cs__item {
+	flex: 0 0 calc(100% / var(--fp-cs-cols, 9));
+	min-width: 0;
+	position: relative;
+	scroll-snap-align: start;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.fp-cs__item:not(:last-child)::after {
+	content: "";
+	position: absolute;
+	top: 18%;
+	bottom: 18%;
+	right: 0;
+	width: 1px;
+	background: #e8ddd0;
+	pointer-events: none;
+}
+
+.fp-cs__link {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	height: 100%;
+	padding: 18px 10px 16px;
+	text-align: center;
+	text-decoration: none !important;
+	color: #462f18 !important;
+	box-sizing: border-box;
+	transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.fp-cs__link:hover,
+.fp-cs__link:focus-visible {
+	background: rgba(95, 132, 25, 0.05);
+	color: #5f8419 !important;
+}
+
+.fp-cs__icon {
+	width: 32px;
+	height: 32px;
+	margin-bottom: 9px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #462f18;
+	flex-shrink: 0;
+	transition: transform 0.2s ease, color 0.18s ease;
+}
+
+.fp-cs__link:hover .fp-cs__icon {
+	transform: translateY(-2px);
+	color: #5f8419;
+}
+
+.fp-cs__icon svg,
+.fp-cs__icon img {
+	width: 100%;
+	height: 100%;
+	display: block;
+	object-fit: contain;
+}
+
+.fp-cs__label {
+	font-family: var(--fp-font, "Roboto", system-ui, sans-serif);
+	font-size: 12px;
+	font-weight: 500;
+	line-height: 1.32;
+	color: inherit;
+	word-break: break-word;
+}
+
+/* Prev / Next Slider Arrows */
+.fp-cs__arrow {
+	position: absolute !important;
+	top: 50% !important;
+	transform: translateY(-50%);
+	z-index: 4;
+	width: 30px !important;
+	min-width: 0 !important;
+	height: 30px !important;
+	min-height: 0 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	border: 1px solid #e4d8ca !important;
+	border-radius: 50% !important;
+	background: #ffffff !important;
+	color: #462f18 !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
+	display: none !important;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	transition: opacity 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.fp-cs.is-scrollable:not(.fp-cs--arrows-none) .fp-cs__arrow,
+.fp-cs.fp-cs--arrows-always .fp-cs__arrow {
+	display: flex !important;
+}
+
+.fp-cs__arrow.is-disabled {
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+.fp-cs__arrow:hover {
+	background: #5f8419 !important;
+	border-color: #5f8419 !important;
+	color: #ffffff !important;
+}
+
+.fp-cs__arrow--prev {
+	left: -12px;
+}
+
+.fp-cs__arrow--next {
+	right: -12px;
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 1180px) {
+	.fp-cs {
+		--fp-cs-cols: 6.4 !important;
+	}
+}
+
+@media (max-width: 960px) {
+	.fp-cs {
+		--fp-cs-cols: 4.5 !important;
+	}
+}
+
+@media (max-width: 640px) {
+	.fp-cs-wrap {
+		padding: 12px 12px 4px;
+	}
+	.fp-cs {
+		--fp-cs-cols: 3.25 !important;
+		border-radius: 8px;
+	}
+	.fp-cs__viewport {
+		border-radius: 8px;
+	}
+	.fp-cs__link {
+		padding: 14px 8px 13px;
+	}
+	.fp-cs__icon {
+		width: 28px;
+		height: 28px;
+		margin-bottom: 7px;
+	}
+	.fp-cs__label {
+		font-size: 11px;
+		line-height: 1.28;
+	}
+	.fp-cs__arrow {
+		width: 26px !important;
+		height: 26px !important;
+	}
+	.fp-cs__arrow--prev {
+		left: 4px;
+	}
+	.fp-cs__arrow--next {
+		right: 4px;
+	}
+}

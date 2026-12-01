@@ -1,0 +1,141 @@
+.fp-cadm-wrap {
+	max-width: 1120px;
+}
+
+.fp-cadm-settings {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 16px 20px;
+	margin: 18px 0 20px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+.fp-cadm-settings h2 {
+	margin: 0 0 12px;
+	font-size: 15px;
+}
+.fp-cadm-settings-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 18px 26px;
+}
+.fp-cadm-inline,
+.fp-cadm-check {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 500;
+}
+
+#fp-cadm-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+	gap: 16px;
+}
+
+.fp-cadm-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+.fp-cadm-card__head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 10px 14px;
+	background: #faf5ef;
+	border-bottom: 1px solid #eadfd3;
+}
+.fp-cadm-card__titlebar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	min-width: 0;
+}
+.fp-cadm-badge {
+	padding: 2px 8px;
+	border-radius: 999px;
+	background: #5f8419;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 600;
+}
+.fp-cadm-mini-icon {
+	width: 24px;
+	height: 24px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	color: #462f18;
+	flex-shrink: 0;
+}
+.fp-cadm-mini-icon svg,
+.fp-cadm-mini-icon img {
+	width: 22px;
+	height: 22px;
+	object-fit: contain;
+	display: block;
+}
+.fp-cadm-preview-title {
+	font-size: 13px;
+	color: #2c1e10;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.fp-cadm-actions {
+	display: flex;
+	gap: 4px;
+	flex-shrink: 0;
+}
+
+.fp-cadm-card__body {
+	padding: 14px;
+}
+.fp-cadm-field {
+	margin-bottom: 12px;
+}
+.fp-cadm-field:last-child {
+	margin-bottom: 0;
+}
+.fp-cadm-field label {
+	display: block;
+	font-weight: 600;
+	font-size: 12px;
+	margin-bottom: 4px;
+	color: #1d2327;
+}
+.fp-cadm-field input[type="text"],
+.fp-cadm-field textarea,
+.fp-cadm-field select {
+	width: 100%;
+	max-width: 100%;
+}
+.fp-cadm-img-btns {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.fp-cadm-footer {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+	margin-top: 20px;
+}
+.fp-cadm-reset-form {
+	margin-top: 14px;
+	text-align: right;
+}
