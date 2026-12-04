@@ -167,6 +167,25 @@
 	right: -12px;
 }
 
+/* Desktop Home page: compact vertical spacing so Hero + Category Bar fit cleanly on load */
+@media (min-width: 1025px) {
+	body.home .fp-cs-wrap {
+		padding: 12px 20px 14px;
+	}
+	body.home .fp-cs__link {
+		padding: 14px 10px 13px;
+	}
+	body.home .fp-cs__icon {
+		width: 28px;
+		height: 28px;
+		margin-bottom: 7px;
+	}
+	body.home .fp-cs__label {
+		font-size: 11.5px;
+		line-height: 1.28;
+	}
+}
+
 /* ---------- Responsive Breakpoints ---------- */
 @media (max-width: 1180px) {
 	.fp-cs {

@@ -317,6 +317,22 @@
 	background: #5f8419 !important;
 }
 
+/* Desktop Home page: fit Hero + Transparent Header + Category Bar above the fold without scrolling */
+@media (min-width: 1025px) {
+	body.home .fp-hs {
+		height: clamp(420px, calc(100svh - 134px), 640px);
+	}
+	body.home.admin-bar .fp-hs {
+		height: clamp(400px, calc(100svh - 166px), 620px);
+	}
+	body.home .fp-hs__inner {
+		padding: 78px 64px 36px;
+	}
+	body.home .fp-hs__arrow {
+		top: calc(50% + 18px) !important;
+	}
+}
+
 /* ---------- Tablet (768px - 991px) ---------- */
 @media (max-width: 991px) {
 	.fp-hs {
