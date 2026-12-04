@@ -18,7 +18,7 @@ if ( ! is_array( $opts ) ) {
 $wanted = array(
 	// Single product page.
 	'product_tabs_layout'                          => 'accordion',
-	'product_tabs_location'                        => 'summary',
+	'product_tabs_location'                        => 'standard',
 	'product_accordion_state'                      => 'first',
 	'legacy_product_tabs_enabled'                  => '0',
 	'enable_additional_info_tab'                   => '0',

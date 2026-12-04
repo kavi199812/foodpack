@@ -25,9 +25,7 @@ class FP_Product_Page {
 		remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_excerpt', 20 );
 		add_action( 'woocommerce_single_product_summary', array( __CLASS__, 'render_product_header' ), 4 );
 
-		// Tabs inside the summary below Add to Cart
-		remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_product_data_tabs', 10 );
-		add_action( 'woocommerce_single_product_summary', 'woocommerce_output_product_data_tabs', 40 );
+		// Product data tabs render full-width below the gallery & summary row (woocommerce_after_single_product_summary @ 10).
 
 		add_filter( 'woodmart_option', array( __CLASS__, 'gallery_option' ), 10, 2 );
 		add_filter( 'woodmart_option', array( __CLASS__, 'tabs_option' ), 10, 2 );
@@ -206,14 +204,46 @@ class FP_Product_Page {
 		body.single-product .woocommerce-tabs .shop_attributes {
 			border: none !important;
 			width: 100% !important;
+			max-width: 100% !important;
+			margin: 0 !important;
+		}
+		body.single-product .woocommerce-tabs .shop_attributes tr {
+			border-bottom: 1px dashed #e6ddd0 !important;
+		}
+		body.single-product .woocommerce-tabs .shop_attributes tr:last-child {
+			border-bottom: none !important;
 		}
 		body.single-product .woocommerce-tabs .shop_attributes th {
 			color: #55443d !important;
 			font-weight: 600 !important;
-			padding: 10px 16px 10px 0 !important;
+			padding: 12px 24px 12px 0 !important;
+			width: 190px !important;
+			text-align: left !important;
+			vertical-align: middle !important;
 		}
 		body.single-product .woocommerce-tabs .shop_attributes td {
-			padding: 10px 0 !important;
+			padding: 12px 0 !important;
+			text-align: left !important;
+			vertical-align: middle !important;
+		}
+		body.single-product .fp-spec-chips {
+			display: flex !important;
+			flex-wrap: wrap !important;
+			gap: 8px !important;
+			align-items: center !important;
+			justify-content: flex-start !important;
+		}
+		body.single-product .fp-spec-chip {
+			display: inline-flex !important;
+			align-items: center !important;
+			padding: 4px 12px !important;
+			border-radius: 16px !important;
+			background: #f5f1ea !important;
+			border: 1px solid #e6ddd0 !important;
+			font-size: 13px !important;
+			font-weight: 500 !important;
+			color: #2b1d16 !important;
+			line-height: 1.35 !important;
 		}
 
 		/* Strict vertical column for form.cart so rows never leak into each other */
@@ -588,7 +618,7 @@ class FP_Product_Page {
 				padding-top: 26px !important;
 			}
 			body.single-product .product-image-summary-wrap {
-				padding: 2px 20px 32px !important;
+				padding: 2px 0 20px !important;
 			}
 			body.single-product .fp-back-link {
 				margin: 0 0 8px !important;
@@ -677,9 +707,25 @@ class FP_Product_Page {
 			.single-product .single_add_to_cart_button {
 				height: 44px !important;
 			}
+			body.single-product .product-tabs-wrapper,
+			.single-product .product-tabs-wrapper {
+				background: transparent !important;
+				border-top: none !important;
+				padding: 0 !important;
+				margin: 0 !important;
+				width: 100% !important;
+			}
+			body.single-product .product-tabs-inner,
+			.single-product .product-tabs-inner {
+				max-width: 1222px !important;
+				width: 100% !important;
+				margin: 0 auto !important;
+				padding: 0 15px 36px !important;
+				box-sizing: border-box !important;
+			}
 			body.single-product .woocommerce-tabs,
 			.single-product .woocommerce-tabs {
-				margin-top: 20px !important;
+				margin-top: 8px !important;
 			}
 		}
 
@@ -907,10 +953,22 @@ class FP_Product_Page {
 				flex: none !important;
 				margin: 0 !important;
 			}
+			body.single-product .product-image-summary-wrap,
+			.single-product .product-image-summary-wrap {
+				padding-bottom: 16px !important;
+			}
+			body.single-product .product-tabs-inner,
+			.single-product .product-tabs-inner {
+				padding: 0 20px 32px !important;
+			}
 			body.single-product .woocommerce-tabs,
 			.single-product .woocommerce-tabs {
-				margin-top: 24px !important;
+				margin-top: 8px !important;
 				width: 100% !important;
+			}
+			body.single-product .woocommerce-tabs .shop_attributes th {
+				width: 120px !important;
+				padding: 10px 12px 10px 0 !important;
 			}
 			body.single-product .woocommerce-tabs .wd-nav-tabs-wrapper,
 			.single-product .woocommerce-tabs .wd-nav-tabs-wrapper {
@@ -1025,6 +1083,9 @@ class FP_Product_Page {
 	public static function tabs_option( $value, $slug ) {
 		if ( 'product_tabs_layout' === $slug ) {
 			return 'tabs';
+		}
+		if ( 'product_tabs_location' === $slug ) {
+			return 'standard';
 		}
 		if ( 'enable_description_tab' === $slug || 'enable_additional_info_tab' === $slug ) {
 			return '1';
