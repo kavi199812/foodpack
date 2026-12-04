@@ -110,7 +110,22 @@ class FP_Product_Page {
 			color: #786b64 !important;
 		}
 
-		/* Tabs styling inside summary */
+		body.single-product .product-tabs-inner,
+		.single-product .product-tabs-inner {
+			max-width: 1222px !important;
+			width: 100% !important;
+			margin: 0 auto !important;
+			padding: 0 15px 36px !important;
+			box-sizing: border-box !important;
+		}
+		body.single-product .related-and-upsells,
+		.single-product .related-and-upsells {
+			max-width: 1222px !important;
+			width: 100% !important;
+			margin: 0 auto !important;
+			padding: 36px 15px 40px !important;
+			box-sizing: border-box !important;
+		}
 		body.single-product .woocommerce-tabs,
 		.single-product .woocommerce-tabs {
 			display: block !important;
@@ -960,6 +975,10 @@ class FP_Product_Page {
 			body.single-product .product-tabs-inner,
 			.single-product .product-tabs-inner {
 				padding: 0 20px 32px !important;
+			}
+			body.single-product .related-and-upsells,
+			.single-product .related-and-upsells {
+				padding: 28px 20px 32px !important;
 			}
 			body.single-product .woocommerce-tabs,
 			.single-product .woocommerce-tabs {

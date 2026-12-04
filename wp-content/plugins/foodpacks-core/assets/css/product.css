@@ -930,6 +930,13 @@ body.single-product .product-tabs-inner {
 	padding: 0 15px 36px !important;
 	box-sizing: border-box !important;
 }
+body.single-product .related-and-upsells {
+	max-width: 1222px !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: 36px 15px 40px !important;
+	box-sizing: border-box !important;
+}
 body.single-product .woocommerce-tabs .shop_attributes {
 	border: none !important;
 	width: 100% !important;
@@ -1293,6 +1300,9 @@ body.single-product .fp-spec-chip {
 	}
 	body.single-product .product-tabs-inner {
 		padding: 0 20px 32px !important;
+	}
+	body.single-product .related-and-upsells {
+		padding: 28px 20px 32px !important;
 	}
 	body.single-product .woocommerce-tabs,
 	.single-product .woocommerce-tabs {
