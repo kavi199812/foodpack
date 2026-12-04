@@ -17,6 +17,7 @@ class FP_Header {
 	 */
 	public static function init() {
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'assets' ), 30 );
+		add_action( 'wp_head', array( __CLASS__, 'critical_home_header_styles' ), 99999 );
 		add_shortcode( 'fp_search', array( __CLASS__, 'search_form' ) );
 		add_shortcode( 'fp_cart', array( __CLASS__, 'cart_button' ) );
 		// Woodmart prints the cart sidebar only when its own header builder has a side-cart header; ours is an Elementor header.
@@ -291,5 +292,116 @@ class FP_Header {
 			null
 		);
 		wp_enqueue_style( 'fp-header', FP_CORE_URL . 'assets/css/header.css', array(), filemtime( FP_CORE_DIR . 'assets/css/header.css' ) );
+	}
+
+	/**
+	 * High-priority Home page header & above-the-fold styles (ensures transparent overlay header and top hero alignment beat theme/Elementor/optimizer CSS across Desktop, Tablet, and Mobile).
+	 */
+	public static function critical_home_header_styles() {
+		if ( ! is_front_page() ) {
+			return;
+		}
+		?>
+		<style id="fp-home-transparent-header">
+		html body.home .main-page-wrapper,
+		html body.home .wd-content-layout,
+		html body.home .site-content,
+		html body.home .elementor-location-header {
+			margin-top: 0 !important;
+			padding-top: 0 !important;
+		}
+		html body.home .fp-header,
+		html body.home .e-con.fp-header,
+		html body.home header.fp-header {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			right: 0 !important;
+			z-index: 60 !important;
+			background: transparent !important;
+			background-color: transparent !important;
+			background-image: none !important;
+			border-top: 0 !important;
+			padding-bottom: 0 !important;
+			box-shadow: none !important;
+		}
+		html body.home.admin-bar .fp-header {
+			top: 32px !important;
+		}
+		html body.home .fp-header::after,
+		html body.home .e-con.fp-header::after {
+			display: none !important;
+			content: none !important;
+		}
+		html body.home .fp-header .fp-search .elementor-search-form__container,
+		html body.home .fp-header .fp-search form.searchform input[type="text"] {
+			background: rgba(255, 255, 255, 0.8) !important;
+			backdrop-filter: blur(6px) !important;
+			border-color: rgba(61, 39, 18, 0.18) !important;
+		}
+		html body.home .fp-header .fp-header__bar > .fp-header__icons {
+			background: rgba(255, 255, 255, 0.8) !important;
+			backdrop-filter: blur(6px) !important;
+			border: 1px solid rgba(61, 39, 18, 0.16) !important;
+			border-radius: 30px !important;
+			padding: 0 14px !important;
+			align-items: center !important;
+			box-sizing: border-box !important;
+		}
+		@media (max-width: 1024px) {
+			html body.home .fp-header .fp-header__bar {
+				padding: 10px 16px 4px !important;
+				gap: 8px 10px !important;
+			}
+			html body.home .fp-header .fp-header__bar > .fp-logo {
+				flex: 0 0 98px !important;
+				width: 98px !important;
+			}
+			html body.home .fp-header .fp-header__bar > .fp-header__icons {
+				height: 34px !important;
+				padding: 0 12px !important;
+				gap: 14px !important;
+			}
+			html body.home .fp-header .fp-menu .e-n-menu-toggle {
+				width: 34px !important;
+				height: 34px !important;
+				border-radius: 50% !important;
+				background: rgba(255, 255, 255, 0.8) !important;
+				backdrop-filter: blur(6px) !important;
+				border: 1px solid rgba(61, 39, 18, 0.16) !important;
+				color: #3d2712 !important;
+				display: inline-flex !important;
+				align-items: center !important;
+				justify-content: center !important;
+				padding: 0 !important;
+			}
+			html body.home .fp-header .fp-search form.searchform input[type="text"] {
+				height: 34px !important;
+			}
+		}
+		@media (max-width: 782px) {
+			html body.home.admin-bar .fp-header {
+				top: 46px !important;
+			}
+		}
+		@media (max-width: 767px) {
+			html body.home .fp-hs {
+				margin-top: 0 !important;
+			}
+			html body.home .fp-hs__inner {
+				padding: 122px 18px 10px !important;
+			}
+			html body.home.admin-bar .fp-hs__inner {
+				padding-top: 162px !important;
+			}
+			html body.home .fp-hs__mobile-media {
+				height: clamp(128px, 34vw, 155px) !important;
+			}
+			html body.home .fp-cs-wrap {
+				padding: 8px 12px 10px !important;
+			}
+		}
+		</style>
+		<?php
 	}
 }
