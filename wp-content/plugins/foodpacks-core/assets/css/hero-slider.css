@@ -368,7 +368,7 @@
 		height: 430px;
 	}
 	body.home .fp-hs__inner {
-		padding: 108px 54px 34px;
+		padding: 126px 54px 34px;
 	}
 	body.home .fp-hs__arrow {
 		top: calc(50% + 34px) !important;
@@ -496,7 +496,7 @@
 		justify-content: flex-start;
 	}
 	body.home .fp-hs__inner {
-		padding: 126px 20px 14px;
+		padding: 146px 20px 14px;
 		flex: 0 0 auto;
 	}
 	body.home .fp-hs__eyebrow {
@@ -519,7 +519,7 @@
 	body.home .fp-hs__mobile-media {
 		flex: 1 1 auto;
 		height: auto;
-		min-height: 155px;
+		min-height: 120px;
 	}
 	body.home.admin-bar .fp-hs {
 		min-height: calc(100vh - 162px);
@@ -530,7 +530,7 @@
 		min-height: calc(100dvh - 162px);
 	}
 	body.home.admin-bar .fp-hs__inner {
-		padding-top: 162px;
+		padding-top: 182px;
 	}
 }
 

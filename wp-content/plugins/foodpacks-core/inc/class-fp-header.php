@@ -410,7 +410,7 @@ class FP_Header {
 				justify-content: flex-start !important;
 			}
 			html body.home .fp-hs__inner {
-				padding: 126px 20px 14px !important;
+				padding: 146px 20px 14px !important;
 				flex: 0 0 auto !important;
 			}
 			html body.home.admin-bar .fp-hs {
@@ -422,12 +422,12 @@ class FP_Header {
 				min-height: calc(100dvh - 162px) !important;
 			}
 			html body.home.admin-bar .fp-hs__inner {
-				padding-top: 162px !important;
+				padding-top: 182px !important;
 			}
 			html body.home .fp-hs__mobile-media {
 				flex: 1 1 auto !important;
 				height: auto !important;
-				min-height: 155px !important;
+				min-height: 120px !important;
 			}
 			html body.home .fp-cs-wrap {
 				padding: 10px 12px 12px !important;
