@@ -488,22 +488,30 @@ body.home .fp-header .fp-header__bar > .fp-header__icons {
 		width: 98px;
 	}
 	body.home .fp-header .fp-header__bar > .fp-header__icons {
-		height: 34px;
+		height: 36px;
 		padding: 0 12px;
 		gap: 14px;
 	}
 	body.home .fp-header .fp-menu .e-n-menu-toggle {
-		width: 34px;
-		height: 34px;
-		border-radius: 50%;
+		width: 36px !important;
+		min-width: 36px !important;
+		max-width: 36px !important;
+		height: 36px !important;
+		min-height: 36px !important;
+		max-height: 36px !important;
+		aspect-ratio: 1 / 1 !important;
+		flex: 0 0 36px !important;
+		box-sizing: border-box !important;
+		border-radius: 50% !important;
 		background: rgba(255, 255, 255, 0.8);
 		backdrop-filter: blur(6px);
 		border: 1px solid rgba(61, 39, 18, 0.16);
 		color: #3d2712;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 0;
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		padding: 0 !important;
+		line-height: 1 !important;
 	}
 	body.home .fp-header .fp-search form.searchform input[type="text"] {
 		height: 34px;

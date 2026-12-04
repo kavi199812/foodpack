@@ -358,13 +358,20 @@ class FP_Header {
 				width: 98px !important;
 			}
 			html body.home .fp-header .fp-header__bar > .fp-header__icons {
-				height: 34px !important;
+				height: 36px !important;
 				padding: 0 12px !important;
 				gap: 14px !important;
 			}
 			html body.home .fp-header .fp-menu .e-n-menu-toggle {
-				width: 34px !important;
-				height: 34px !important;
+				width: 36px !important;
+				min-width: 36px !important;
+				max-width: 36px !important;
+				height: 36px !important;
+				min-height: 36px !important;
+				max-height: 36px !important;
+				aspect-ratio: 1 / 1 !important;
+				flex: 0 0 36px !important;
+				box-sizing: border-box !important;
 				border-radius: 50% !important;
 				background: rgba(255, 255, 255, 0.8) !important;
 				backdrop-filter: blur(6px) !important;
@@ -374,6 +381,7 @@ class FP_Header {
 				align-items: center !important;
 				justify-content: center !important;
 				padding: 0 !important;
+				line-height: 1 !important;
 			}
 			html body.home .fp-header .fp-search form.searchform input[type="text"] {
 				height: 34px !important;
@@ -387,18 +395,42 @@ class FP_Header {
 		@media (max-width: 767px) {
 			html body.home .fp-hs {
 				margin-top: 0 !important;
+				min-height: calc(100vh - 116px) !important;
+				min-height: calc(100dvh - 116px) !important;
+				display: flex !important;
+				flex-direction: column !important;
+			}
+			html body.home .fp-hs__track {
+				flex: 1 1 auto !important;
+				min-height: calc(100vh - 116px) !important;
+				min-height: calc(100dvh - 116px) !important;
+			}
+			html body.home .fp-hs__slide {
+				min-height: 100% !important;
+				justify-content: flex-start !important;
 			}
 			html body.home .fp-hs__inner {
-				padding: 122px 18px 10px !important;
+				padding: 126px 20px 14px !important;
+				flex: 0 0 auto !important;
+			}
+			html body.home.admin-bar .fp-hs {
+				min-height: calc(100vh - 162px) !important;
+				min-height: calc(100dvh - 162px) !important;
+			}
+			html body.home.admin-bar .fp-hs__track {
+				min-height: calc(100vh - 162px) !important;
+				min-height: calc(100dvh - 162px) !important;
 			}
 			html body.home.admin-bar .fp-hs__inner {
 				padding-top: 162px !important;
 			}
 			html body.home .fp-hs__mobile-media {
-				height: clamp(128px, 34vw, 155px) !important;
+				flex: 1 1 auto !important;
+				height: auto !important;
+				min-height: 155px !important;
 			}
 			html body.home .fp-cs-wrap {
-				padding: 8px 12px 10px !important;
+				padding: 10px 12px 12px !important;
 			}
 		}
 		</style>

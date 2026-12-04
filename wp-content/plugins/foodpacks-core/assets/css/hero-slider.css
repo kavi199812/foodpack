@@ -479,29 +479,55 @@
 		bottom: 12px;
 	}
 
-	/* Mobile Home page: clear floating transparent header & fit hero + category bar cleanly above the fold */
+	/* Mobile Home page: fill full mobile viewport with Hero Banner + Category Icon Bar only */
+	body.home .fp-hs {
+		min-height: calc(100vh - 116px);
+		min-height: calc(100dvh - 116px);
+		display: flex;
+		flex-direction: column;
+	}
+	body.home .fp-hs__track {
+		flex: 1 1 auto;
+		min-height: calc(100vh - 116px);
+		min-height: calc(100dvh - 116px);
+	}
+	body.home .fp-hs__slide {
+		min-height: 100%;
+		justify-content: flex-start;
+	}
 	body.home .fp-hs__inner {
-		padding: 122px 18px 10px;
+		padding: 126px 20px 14px;
+		flex: 0 0 auto;
 	}
 	body.home .fp-hs__eyebrow {
-		margin-bottom: 5px;
+		margin-bottom: 6px;
 	}
 	body.home .fp-hs__title {
-		font-size: clamp(20px, 5.4vw, 24px);
+		font-size: clamp(22px, 6vw, 27px);
 		line-height: 1.14;
-		margin-bottom: 5px;
+		margin-bottom: 7px;
 	}
 	body.home .fp-hs__subtitle {
-		font-size: 12px;
-		line-height: 1.32;
-		margin-bottom: 10px;
+		font-size: 13px;
+		line-height: 1.38;
+		margin-bottom: 13px;
 	}
 	body.home .fp-hs__btn {
-		padding: 8px 17px;
-		font-size: 12px;
+		padding: 9px 19px;
+		font-size: 13px;
 	}
 	body.home .fp-hs__mobile-media {
-		height: clamp(128px, 34vw, 155px);
+		flex: 1 1 auto;
+		height: auto;
+		min-height: 155px;
+	}
+	body.home.admin-bar .fp-hs {
+		min-height: calc(100vh - 162px);
+		min-height: calc(100dvh - 162px);
+	}
+	body.home.admin-bar .fp-hs__track {
+		min-height: calc(100vh - 162px);
+		min-height: calc(100dvh - 162px);
 	}
 	body.home.admin-bar .fp-hs__inner {
 		padding-top: 162px;
