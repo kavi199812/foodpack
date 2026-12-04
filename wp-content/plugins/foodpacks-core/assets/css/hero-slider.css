@@ -362,6 +362,19 @@
 	}
 }
 
+/* Tablet Home page: clear two-row floating transparent header */
+@media (min-width: 768px) and (max-width: 1024px) {
+	body.home .fp-hs {
+		height: 430px;
+	}
+	body.home .fp-hs__inner {
+		padding: 108px 54px 34px;
+	}
+	body.home .fp-hs__arrow {
+		top: calc(50% + 34px) !important;
+	}
+}
+
 /* ---------- Mobile (<= 767px): Stacked Editorial Layout ---------- */
 @media (max-width: 767px) {
 	.fp-hs {
@@ -464,6 +477,34 @@
 	}
 	.fp-hs__dots {
 		bottom: 12px;
+	}
+
+	/* Mobile Home page: clear floating transparent header & fit hero + category bar cleanly above the fold */
+	body.home .fp-hs__inner {
+		padding: 122px 18px 10px;
+	}
+	body.home .fp-hs__eyebrow {
+		margin-bottom: 5px;
+	}
+	body.home .fp-hs__title {
+		font-size: clamp(20px, 5.4vw, 24px);
+		line-height: 1.14;
+		margin-bottom: 5px;
+	}
+	body.home .fp-hs__subtitle {
+		font-size: 12px;
+		line-height: 1.32;
+		margin-bottom: 10px;
+	}
+	body.home .fp-hs__btn {
+		padding: 8px 17px;
+		font-size: 12px;
+	}
+	body.home .fp-hs__mobile-media {
+		height: clamp(128px, 34vw, 155px);
+	}
+	body.home.admin-bar .fp-hs__inner {
+		padding-top: 162px;
 	}
 }
 

@@ -232,4 +232,20 @@
 	.fp-cs__arrow--next {
 		right: 4px;
 	}
+
+	body.home .fp-cs-wrap {
+		padding: 8px 12px 10px;
+	}
+	body.home .fp-cs__link {
+		padding: 11px 6px 10px;
+	}
+	body.home .fp-cs__icon {
+		width: 26px;
+		height: 26px;
+		margin-bottom: 5px;
+	}
+	body.home .fp-cs__label {
+		font-size: 10.5px;
+		line-height: 1.24;
+	}
 }
