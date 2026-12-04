@@ -929,6 +929,94 @@ body.single-product .woocommerce-tabs .shop_attributes td {
 	padding: 10px 0;
 }
 
+/* ---------- Desktop Above-the-Fold Fit ---------- */
+@media (min-width: 1025px) {
+	.single-product .main-page-wrapper {
+		padding-top: 0 !important;
+	}
+	.single-product .wd-content-layout,
+	.single-product .main-page-wrapper > .container {
+		padding-top: 26px !important;
+	}
+	.single-product .product-image-summary-wrap {
+		padding: 2px 20px 32px;
+	}
+	.single-product .product-image-summary-inner {
+		grid-template-columns: clamp(300px, calc(100vh - 285px), 420px) minmax(0, 1fr) !important;
+		gap: 36px !important;
+	}
+	.single-product .product-image-summary-inner > .product-images {
+		max-width: clamp(300px, calc(100vh - 285px), 420px) !important;
+	}
+	.single-product .fp-back-link {
+		margin: 0 0 8px;
+	}
+	.single-product .woocommerce-product-gallery__image img {
+		aspect-ratio: 1 / 1;
+		max-height: clamp(300px, calc(100vh - 285px), 420px);
+	}
+	.single-product .wd-gallery-thumb {
+		max-width: 300px !important;
+		margin-top: 8px !important;
+	}
+	.single-product .wd-gallery-thumb .wd-carousel-item img {
+		max-height: 70px;
+	}
+	.single-product .fp-header-top {
+		margin-bottom: 10px;
+	}
+	.single-product .fp-header-row--main {
+		margin-bottom: 4px;
+	}
+	.single-product .fp-product-title,
+	.single-product .summary .product_title {
+		font-size: 26px !important;
+		line-height: 1.2 !important;
+	}
+	.single-product .fp-header-price .fp-price-val,
+	.single-product .fp-header-price .amount,
+	.single-product .fp-header-price bdi {
+		font-size: 24px;
+	}
+	.single-product .fp-volume {
+		margin: 0 0 10px;
+	}
+	.single-product .fp-volume__title {
+		margin: 0 0 6px;
+		font-size: 14px;
+	}
+	.single-product .fp-tier {
+		padding: 6px 20px !important;
+	}
+	.single-product form.cart,
+	.single-product form.variations_form {
+		margin: 8px 0 0 !important;
+	}
+	.single-product table.variations {
+		margin: 0 0 10px !important;
+	}
+	.single-product form.variations_form .variations select {
+		height: 36px !important;
+	}
+	.single-product .fp-action-bar {
+		margin: 8px 0 10px !important;
+	}
+	.single-product .single_variation_wrap {
+		margin: 0 0 10px !important;
+	}
+	.single-product .quantity input.qty,
+	.single-product .quantity .minus,
+	.single-product .quantity .plus {
+		height: 36px !important;
+	}
+	.single-product .single_add_to_cart_button {
+		height: 44px !important;
+	}
+	body.single-product .woocommerce-tabs {
+		margin-top: 20px !important;
+	}
+}
+
 /* ---------- Mobile Responsive Layout ---------- */
 @media (max-width: 1024px) {
 	.single-product .product-image-summary-inner {
