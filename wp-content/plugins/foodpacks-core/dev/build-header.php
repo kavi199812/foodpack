@@ -200,7 +200,7 @@ $promo = $container(
 		$widget(
 			'text-editor',
 			array(
-				'editor'       => '<p>Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse</p>',
+				'editor'       => '<p>Sustainable paper, areca and biodegradable packaging crafted for modern hospitality.</p>',
 				'_css_classes' => 'fp-mega__promo-text',
 			)
 		),

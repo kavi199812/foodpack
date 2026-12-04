@@ -98,6 +98,13 @@ class FP_Header {
 			);
 		}
 
+		// Replace legacy Latin placeholder text in the mega menu promo card with real packaging copy.
+		$content = str_replace(
+			'Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse',
+			__( 'Sustainable paper, areca and biodegradable packaging crafted for modern hospitality.', 'foodpacks-core' ),
+			$content
+		);
+
 		// Force header and footer logo links to point cleanly to the website home page, and align intrinsic dimensions.
 		$home_href = esc_url( home_url( '/' ) );
 		$content   = preg_replace_callback(
@@ -277,6 +284,12 @@ class FP_Header {
 	 * Header stylesheet on every front-end page.
 	 */
 	public static function assets() {
+		wp_enqueue_style(
+			'fp-header-fonts',
+			'https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap',
+			array(),
+			null
+		);
 		wp_enqueue_style( 'fp-header', FP_CORE_URL . 'assets/css/header.css', array(), filemtime( FP_CORE_DIR . 'assets/css/header.css' ) );
 	}
 }
