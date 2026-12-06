@@ -220,7 +220,6 @@ $band = $container(
 $care = $col(
 	'fp-footer__care',
 	array(
-		$heading( 'Customer Care', 'fp-footer__care-title' ),
 		$widget(
 			'image',
 			array(
@@ -321,7 +320,7 @@ $dark = $container(
 			),
 			array( $care, $offices, $categories, $service )
 		),
-		$text( '<p>© 2023 Kemin Exports. All Rights Reserved.Web Design By NetSpace Global (PVT) Ltd</p>', 'fp-footer__copy' ),
+		$text( '<p>© 2023 Kemin Exports. All Rights Reserved.Web Design By <a href="https://netspacedev.com/" target="_blank" rel="noopener noreferrer">NetSpace Global (PVT) Ltd</a></p>', 'fp-footer__copy' ),
 	),
 	false
 );
