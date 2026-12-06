@@ -220,18 +220,28 @@
 }
 /* Footer social icons: flush left with the text above (hotline, e-mail) */
 .fp-footer .fp-social--plain .elementor-widget-container,
-.fp-footer .fp-social--plain .elementor-social-icons-wrapper {
-	justify-content: flex-start;
-	text-align: left;
+.fp-footer .fp-social--plain .elementor-social-icons-wrapper,
+.fp-footer .fp-social--ring .elementor-widget-container,
+.fp-footer .fp-social--ring .elementor-social-icons-wrapper {
+	--e-social-icons-justify-content: flex-start !important;
+	justify-content: flex-start !important;
+	text-align: left !important;
+	margin-left: 0 !important;
+}
+.fp-footer .fp-social--plain,
+.fp-footer .fp-social--ring {
+	text-align: left !important;
+	align-self: flex-start !important;
 }
 .fp-footer .fp-social--plain .elementor-social-icons-wrapper {
 	gap: 30px;
 }
 .fp-footer .fp-social--plain .elementor-grid-item {
-	justify-content: flex-start;
+	justify-content: flex-start !important;
+	display: inline-flex !important;
 }
 .fp-footer .fp-social--plain .elementor-social-icon {
-	justify-content: flex-start;
+	justify-content: flex-start !important;
 	width: auto;
 	min-width: 0;
 	padding: 0;
@@ -343,7 +353,19 @@
 		grid-template-columns: 1fr;
 	}
 	.fp-footer .fp-band__join {
+		flex-direction: column !important;
+		align-items: flex-start !important;
+		justify-content: flex-start !important;
 		flex-wrap: wrap;
+		gap: 12px !important;
+	}
+	.fp-footer .fp-band__join-title .elementor-heading-title {
+		max-width: none;
+		text-align: left;
+	}
+	.fp-footer .fp-footer__care {
+		align-items: flex-start !important;
+		text-align: left !important;
 	}
 }
 
