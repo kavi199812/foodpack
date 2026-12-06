@@ -64,6 +64,125 @@
 		} );
 	}
 
+	/* ---------- Home "Browse by Category" AJAX Tabs ---------- */
+	var bycat = document.querySelector( '.fp-sec--bycat' );
+	if ( bycat ) {
+		var chipsList = bycat.querySelector( '.fp-chips' );
+		var chips = Array.prototype.slice.call( bycat.querySelectorAll( '.fp-chip' ) );
+		var gridWrap = bycat.querySelector( '.fp-products__grid' );
+		var gridContainer = gridWrap ? ( gridWrap.querySelector( '.elementor-widget-container' ) || gridWrap ) : null;
+		var ctaLink = bycat.querySelector( '.fp-btn-dark a.elementor-button, .fp-btn-dark a' );
+		var cfg = window.fpHomeByCat || {};
+		var tabCache = {};
+		var reqSeq = 0;
+
+		if ( chipsList ) {
+			chipsList.setAttribute( 'role', 'tablist' );
+		}
+
+		var extractSlugFromHref = function ( href ) {
+			if ( ! href ) {
+				return '';
+			}
+			var match = href.match( /\/product-category\/([^/?#]+)/i );
+			return match && match[ 1 ] ? match[ 1 ] : '';
+		};
+
+		var getChipKey = function ( chip ) {
+			var slug = chip.getAttribute( 'data-cat' ) || extractSlugFromHref( chip.getAttribute( 'href' ) );
+			var label = ( chip.textContent || '' ).trim();
+			return ( slug || label.toLowerCase() ) + '|' + label.toLowerCase();
+		};
+
+		var setActiveChip = function ( activeChip ) {
+			chips.forEach( function ( c ) {
+				var on = c === activeChip;
+				c.classList.toggle( 'is-active', on );
+				c.setAttribute( 'aria-selected', on ? 'true' : 'false' );
+			} );
+		};
+
+		chips.forEach( function ( c ) {
+			c.setAttribute( 'role', 'tab' );
+			c.setAttribute( 'aria-selected', c.classList.contains( 'is-active' ) ? 'true' : 'false' );
+		} );
+
+		var applyTabResult = function ( res ) {
+			if ( ! gridContainer || ! res ) {
+				return;
+			}
+			gridContainer.innerHTML = res.html;
+			if ( ctaLink && res.url ) {
+				ctaLink.setAttribute( 'href', res.url );
+			}
+		};
+
+		var loadChip = function ( chip, showLoader ) {
+			if ( ! chip || ! gridContainer || ! cfg.ajaxUrl ) {
+				return;
+			}
+			var seq = ++reqSeq;
+			var key = getChipKey( chip );
+			setActiveChip( chip );
+
+			if ( tabCache[ key ] ) {
+				gridWrap.classList.remove( 'is-loading' );
+				applyTabResult( tabCache[ key ] );
+				return;
+			}
+
+			if ( showLoader ) {
+				gridWrap.classList.add( 'is-loading' );
+			}
+
+			var body = new URLSearchParams();
+			body.append( 'action', 'fp_bycat_products' );
+			body.append( 'nonce', cfg.nonce || '' );
+			body.append( 'label', ( chip.textContent || '' ).trim() );
+			body.append( 'slug', chip.getAttribute( 'data-cat' ) || extractSlugFromHref( chip.getAttribute( 'href' ) ) || '' );
+
+			fetch( cfg.ajaxUrl, {
+				method: 'POST',
+				credentials: 'same-origin',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+				body: body.toString()
+			} )
+				.then( function ( r ) { return r.json(); } )
+				.then( function ( payload ) {
+					if ( seq !== reqSeq ) {
+						return;
+					}
+					if ( payload && payload.success && payload.data ) {
+						tabCache[ key ] = payload.data;
+						applyTabResult( payload.data );
+					}
+				} )
+				.catch( function () {} )
+				.finally( function () {
+					if ( seq === reqSeq ) {
+						gridWrap.classList.remove( 'is-loading' );
+					}
+				} );
+		};
+
+		// Sync initial active tab ("Paper Bags") so the grid always matches the highlighted chip.
+		var initialActive = bycat.querySelector( '.fp-chip.is-active' ) || chips[ 0 ];
+		if ( initialActive ) {
+			loadChip( initialActive, false );
+		}
+
+		if ( chipsList ) {
+			chipsList.addEventListener( 'click', function ( e ) {
+				var chip = e.target.closest ? e.target.closest( '.fp-chip' ) : null;
+				if ( ! chip || ! chipsList.contains( chip ) ) {
+					return;
+				}
+				e.preventDefault();
+				loadChip( chip, true );
+			} );
+		}
+	}
+
 	var root = document.querySelector( '.fp-sec--hero' );
 	if ( ! root ) {
 		return;

@@ -747,6 +747,7 @@
 	font-weight: 500;
 	color: #462f18;
 	text-decoration: none;
+	cursor: pointer;
 	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
 }
 .fp-chip.is-active,
@@ -755,6 +756,54 @@
 	border-color: #5f8419;
 	color: #ffffff;
 	box-shadow: 0 3px 10px rgba(95, 132, 25, 0.22);
+}
+.fp-sec--bycat .fp-products__grid {
+	position: relative;
+	min-height: 220px;
+	transition: opacity 0.2s ease;
+}
+.fp-sec--bycat .fp-products__grid.is-loading {
+	opacity: 0.45;
+	pointer-events: none;
+}
+.fp-sec--bycat .fp-products__grid.is-loading::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 30px;
+	height: 30px;
+	margin: -15px 0 0 -15px;
+	border: 3px solid rgba(95, 132, 25, 0.22);
+	border-top-color: #5f8419;
+	border-radius: 50%;
+	animation: fpBycatSpin 0.65s linear infinite;
+	z-index: 4;
+}
+@keyframes fpBycatSpin {
+	to { transform: rotate(360deg); }
+}
+.fp-bycat-empty {
+	max-width: 520px;
+	margin: 10px auto 6px;
+	padding: 40px 24px;
+	border-radius: 16px;
+	background: #ffffff;
+	border: 1px solid #eadfd2;
+	box-shadow: 0 4px 16px rgba(61, 39, 18, 0.04);
+	text-align: center;
+}
+.fp-bycat-empty__title {
+	margin: 0 0 8px;
+	font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+	font-size: 20px;
+	font-weight: 600;
+	color: #3d2712;
+}
+.fp-bycat-empty__desc {
+	margin: 0;
+	font-size: 13.5px;
+	color: #6b5641;
 }
 
 /* ---------- Brand banner ---------- */
