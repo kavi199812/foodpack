@@ -519,6 +519,11 @@ body.home .fp-header .fp-header__bar > .fp-header__icons {
 	body.home .fp-header .fp-menu .e-n-menu-wrapper {
 		border-radius: 0 0 12px 12px;
 	}
+	body.fp-about .fp-header .fp-header__bar,
+	body.fp-contact .fp-header .fp-header__bar,
+	body.fp-legal .fp-header .fp-header__bar {
+		padding-bottom: 14px;
+	}
 }
 
 @media (max-width: 782px) {
