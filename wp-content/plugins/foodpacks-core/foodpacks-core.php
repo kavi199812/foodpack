@@ -30,6 +30,7 @@ require_once FP_CORE_DIR . 'inc/class-fp-footer.php';
 require_once FP_CORE_DIR . 'inc/class-fp-home.php';
 require_once FP_CORE_DIR . 'inc/class-fp-hero-slider.php';
 require_once FP_CORE_DIR . 'inc/class-fp-category-slider.php';
+require_once FP_CORE_DIR . 'inc/class-fp-brand-slider.php';
 require_once FP_CORE_DIR . 'inc/class-fp-shop-hero.php';
 
 add_action(
@@ -38,6 +39,7 @@ add_action(
 		FP_Currency::init();
 		FP_Hero_Slider::init();
 		FP_Category_Slider::init();
+		FP_Brand_Slider::init();
 		if ( class_exists( 'WooCommerce' ) ) {
 			FP_Product_Page::init();
 			FP_Logo::init();
